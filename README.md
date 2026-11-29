@@ -49,7 +49,7 @@ adds to `config`, `.zshrc`, and `config.toml` are marked and inserted only once.
 | Tool | Where it lands | Activation |
 | --- | --- | --- |
 | Ghostty | `~/.config/ghostty/themes/polaris` | `theme = polaris` added to `config` |
-| oh-my-pi | `~/.omp/agent/themes/polaris.json` | `omp config set theme.dark polaris` |
+| oh-my-pi | `~/.omp/agent/themes/polaris.json` + `dist/omp/statusline.json` | applied by the installer via `omp config set` |
 | jcode | `[display.colors]` in `~/.jcode/config.toml` | applies live, or on next launch |
 | Starship | `~/.config/starship.toml` | next prompt |
 | Neovim | `~/.config/nvim/colors/polaris.lua` | LazyVim picks it up via `lua/plugins/polaris.lua` |
@@ -64,6 +64,31 @@ adds to `config`, `.zshrc`, and `config.toml` are marked and inserted only once.
 3. `./scripts/install.sh all`
 
 Do not edit files in `dist/`; they are overwritten.
+
+## oh-my-pi status line
+
+oh-my-pi's default composer draws a framed or filled status bar. Polaris strips
+that back to jcode's layout: one plain right-aligned row, space-separated groups,
+no separators, no fill, no hook banner.
+
+`scripts/generate.py` writes `dist/omp/statusline.json`, and
+`scripts/install.sh omp` applies every key through `omp config set`:
+
+| Key | Value | Effect |
+| --- | --- | --- |
+| `composer.shape` | `borderless` | no box or rule around the prompt |
+| `statusLine.preset` | `custom` | use the explicit segment lists |
+| `statusLine.separator` | `none` | plain spaces between groups |
+| `statusLine.transparent` | `true` | terminal background, no filled bar |
+| `statusLine.sessionAccent` | `false` | no accent tint on borders and gap |
+| `statusLine.contextLine` | `off` | no context gauge on the composer line |
+| `statusLine.showHookStatus` | `false` | no hook messages under the line |
+| `statusLine.compactThinkingLevel` | `true` | thinking level folds into the model name |
+| `statusLine.leftSegments` | `[]` | empty left side |
+| `statusLine.rightSegments` | `path, git, context_pct, model` | jcode's fact order |
+
+To change the fact order, edit `rightSegments` in `scripts/generate.py` and
+re-run `make && ./scripts/install.sh omp`.
 
 ## The palette
 

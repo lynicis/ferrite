@@ -1,0 +1,18 @@
+{
+  "theme.dark": "polaris",
+  "composer.shape": "borderless",
+  "statusLine.preset": "custom",
+  "statusLine.separator": "none",
+  "statusLine.transparent": true,
+  "statusLine.sessionAccent": false,
+  "statusLine.contextLine": "off",
+  "statusLine.showHookStatus": false,
+  "statusLine.compactThinkingLevel": true,
+  "statusLine.leftSegments": [],
+  "statusLine.rightSegments": [
+    "path",
+    "git",
+    "context_pct",
+    "model"
+  ]
+}

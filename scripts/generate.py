@@ -185,6 +185,23 @@ def omp() -> None:
     }
     write("omp/polaris.json", json.dumps(theme, indent=2) + "\n")
 
+    # jcode-style status line: one plain right-aligned row, no separators, no
+    # fill, no hook banner. Applied by scripts/install.sh via `omp config set`.
+    status = {
+        "theme.dark": NAME,
+        "composer.shape": "borderless",
+        "statusLine.preset": "custom",
+        "statusLine.separator": "none",
+        "statusLine.transparent": True,
+        "statusLine.sessionAccent": False,
+        "statusLine.contextLine": "off",
+        "statusLine.showHookStatus": False,
+        "statusLine.compactThinkingLevel": True,
+        "statusLine.leftSegments": [],
+        "statusLine.rightSegments": ["path", "git", "context_pct", "model"],
+    }
+    write("omp/statusline.json", json.dumps(status, indent=2) + "\n")
+
 
 # ---------------------------------------------------------------- jcode
 def jcode() -> None:

@@ -53,7 +53,26 @@ install_omp() {
   mkdir -p "$dir/themes"
   cp "$DIST/omp/polaris.json" "$dir/themes/polaris.json"
   say "installed $dir/themes/polaris.json"
-  say "Enable with: omp config set theme.dark polaris"
+  # Apply the jcode-style status line: plain right-aligned row, no borders.
+  local omp_bin
+  if [[ -x "$HOME/.bun/bin/omp" ]]; then
+    omp_bin="$HOME/.bun/bin/omp"
+  else
+    omp_bin="$(command -v omp || true)"
+  fi
+  if [[ -n "$omp_bin" ]]; then
+    python3 - "$DIST/omp/statusline.json" "$omp_bin" <<'PY'
+import json, subprocess, sys
+settings, omp = sys.argv[1], sys.argv[2]
+for key, value in json.load(open(settings)).items():
+    arg = json.dumps(value) if isinstance(value, (list, bool)) else str(value)
+    subprocess.run([omp, "config", "set", key, arg], check=False,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+PY
+    say "applied jcode-style status line via omp config"
+  else
+    say "omp not found; apply $DIST/omp/statusline.json with 'omp config set'"
+  fi
 }
 
 install_jcode() {
