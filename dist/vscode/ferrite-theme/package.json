@@ -1,0 +1,36 @@
+{
+  "name": "ferrite-theme",
+  "displayName": "Ferrite Theme",
+  "description": "A neutral grey-on-black theme with color reserved for meaning.",
+  "version": "0.1.0",
+  "publisher": "lynicis",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark",
+    "light",
+    "neutral",
+    "grey",
+    "minimal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Ferrite",
+        "uiTheme": "vs-dark",
+        "path": "./themes/ferrite-color-theme.json"
+      },
+      {
+        "label": "Ferrite Light",
+        "uiTheme": "vs",
+        "path": "./themes/ferrite-light-color-theme.json"
+      }
+    ]
+  }
+}

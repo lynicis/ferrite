@@ -9,7 +9,11 @@ from __future__ import annotations
 
 import json
 import colorsys
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import vscode_theme  # noqa: E402  (local module, path set above)
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
@@ -17,6 +21,7 @@ PALETTE = json.loads((ROOT / "palette.json").read_text())
 C = PALETTE["colors"]
 A = PALETTE["ansi"]
 NAME = PALETTE["name"]
+SLUG = NAME.lower()
 APPEARANCE = PALETTE["appearance"]
 
 # jcode paints zero panel backgrounds: every message, tool row and status line
@@ -149,7 +154,7 @@ def ghostty(colors=None, ansi=None, suffix="") -> None:
     ]
     for index, key in enumerate(order):
         lines.append(f"palette = {index}=#{strip_hex(A_[key])}")
-    write(f"ghostty/polaris{suffix}", "\n".join(lines) + "\n")
+    write(f"ghostty/{SLUG}{suffix}", "\n".join(lines) + "\n")
 
 
 # ---------------------------------------------------------------- omp
@@ -288,7 +293,7 @@ def omp(colors=None, ansi=None, suffix="") -> None:
             ],
         },
     }
-    write(f"omp/polaris{suffix}.json", json.dumps(theme, indent=2) + "\n")
+    write(f"omp/{SLUG}{suffix}.json", json.dumps(theme, indent=2) + "\n")
 
     if suffix:
         return  # the status line is shared; only the dark theme writes it
@@ -338,10 +343,10 @@ def jcode() -> None:
         "border": C["border"],
         "selection_bg": C["overlay"],
     }
-    lines = ["# Polaris for jcode.", "# Generated from palette.json - do not edit by hand.", "", "[display.colors]"]
+    lines = [f"# {NAME} for jcode.", "# Generated from palette.json - do not edit by hand.", "", "[display.colors]"]
     for key, value in roles.items():
         lines.append(f'{key} = "{value}"')
-    write("jcode/polaris.toml", "\n".join(lines) + "\n")
+    write(f"jcode/{SLUG}.toml", "\n".join(lines) + "\n")
 
 
 # ---------------------------------------------------------------- starship
@@ -349,7 +354,7 @@ def starship() -> None:
     def s(key: str) -> str:
         return C[key]
 
-    content = f"""# Polaris for Starship.
+    content = f"""# {NAME} for Starship.
 # Generated from palette.json - do not edit by hand.
 # Drop-in replacement for ~/.config/starship.toml (or merge the [palettes] block).
 #
@@ -358,7 +363,7 @@ def starship() -> None:
 # "themed" instead of like jcode.
 
 add_newline = false
-palette = "polaris"
+palette = "{SLUG}"
 command_timeout = 1000
 
 format = \"\"\"
@@ -371,7 +376,7 @@ $git_status\\
 $git_state\\
 $character\"\"\"
 
-[palettes.polaris]
+[palettes.{SLUG}]
 user = "{s('text_muted')}"
 directory = "{s('text_muted')}"
 branch = "{s('branch_muted')}"
@@ -447,7 +452,7 @@ def nvim() -> None:
         return f"  vim.api.nvim_set_hl(0, '{group}', {{ {', '.join(parts)} }})"
 
     lines = [
-        "-- Polaris for Neovim.",
+        f"-- {NAME} for Neovim.",
         "-- Generated from palette.json - do not edit by hand.",
         "-- Requires Neovim 0.9+ (with termguicolors).",
         "",
@@ -455,7 +460,7 @@ def nvim() -> None:
         "if vim.fn.exists('syntax_on') == 1 then vim.cmd('syntax reset') end",
         "vim.o.background = 'dark'",
         "vim.o.termguicolors = true",
-        "vim.g.colors_name = 'polaris'",
+        f"vim.g.colors_name = '{SLUG}'",
         "",
         f"local c = {{",
         f"  canvas = '{C['canvas']}',",
@@ -555,7 +560,7 @@ def nvim() -> None:
         "end",
         "",
     ]
-    write("nvim/colors/polaris.lua", "\n".join(lines))
+    write(f"nvim/colors/{SLUG}.lua", "\n".join(lines))
 
 
 # ---------------------------------------------------------------- fzf
@@ -571,16 +576,16 @@ def fzf() -> None:
             f"--color=selected-fg:{C['text']},selected-bg:{C['overlay']}",
         ]
     )
-    write("fzf/polaris.sh", content + "\n")
+    write(f"fzf/{SLUG}.sh", f"# {NAME} colors for fzf\n" + content + "\n")
 
 
 # ---------------------------------------------------------------- btop
 def btop() -> None:
-    content = f"""# Polaris for btop.
+    content = f"""# {NAME} for btop.
 # Generated from palette.json - do not edit by hand.
 # Merge this into ~/.config/btop/btop.conf
 
-color_theme = "polaris"
+color_theme = "{SLUG}"
 
 [theme]
 theme[main_bg] = "{C['canvas']}"
@@ -616,7 +621,7 @@ theme[download_end] = "{C['accent']}"
 theme[upload_start] = "{C['success']}"
 theme[upload_end] = "{C['queued']}"
 """
-    write("btop/polaris.theme", content)
+    write(f"btop/{SLUG}.theme", content)
 
 
 # ---------------------------------------------------------------- gitui
@@ -650,11 +655,22 @@ def gitui() -> None:
         ("branch_fg", "asap"),
         ("block_title_focused", "accent"),
     ]
-    lines = ["// Polaris for gitui.", "// Generated from palette.json - do not edit by hand.", "("]
+    lines = [f"// {NAME} for gitui.", "// Generated from palette.json - do not edit by hand.", "("]
     for key, color in entries:
         lines.append(f"  {key}: Some({rgb(color)}),")
     lines.append(")")
-    write("gitui/polaris.ron", "\n".join(lines) + "\n")
+    write(f"gitui/{SLUG}.ron", "\n".join(lines) + "\n")
+
+
+# ---------------------------------------------------------------- vscode
+def vscode_extension() -> None:
+    """The extension wrapper: manifest, both themes, README."""
+    light_colors, light_ansi = light_palette()
+    display = f"{NAME[0].upper()}{NAME[1:]}"
+    dark = vscode_theme.build(PALETTE["colors"], PALETTE["ansi"], display, light=False)
+    light = vscode_theme.build(light_colors, light_ansi, f"{display} Light", light=True)
+    vscode_theme.write_extension(DIST / "vscode", NAME, SLUG, dark, light)
+    print(f"  wrote dist/vscode/{SLUG}-theme/")
 
 
 def main() -> None:
@@ -671,6 +687,7 @@ def main() -> None:
     btop()
     gitui()
     jj()
+    vscode_extension()
     print("Done.")
 
 
@@ -731,7 +748,7 @@ def jj() -> None:
         ("conflict", "error"),
     ]
     lines = [
-        "# Polaris colors for jj.",
+        f"# {NAME} colors for jj.",
         "# Generated from palette.json - do not edit by hand.",
         "# Installer wraps this in a marked block inside ~/.config/jj/config.toml.",
         "",
@@ -739,7 +756,7 @@ def jj() -> None:
     ]
     for key, color in entries:
         lines.append(f'"{key}" = "{C[color]}"')
-    write("jj/polaris-colors.toml", "\n".join(lines) + "\n")
+    write(f"jj/{SLUG}-colors.toml", "\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":

@@ -1,2 +1,6 @@
+.release/
 __pycache__/
+*.ferrite-backup-*
 *.polaris-backup-*
+node_modules/
+*.vsix

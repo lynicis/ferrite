@@ -1,4 +1,4 @@
--- Polaris for Neovim.
+-- ferrite for Neovim.
 -- Generated from palette.json - do not edit by hand.
 -- Requires Neovim 0.9+ (with termguicolors).
 
@@ -6,7 +6,7 @@ vim.cmd('hi clear')
 if vim.fn.exists('syntax_on') == 1 then vim.cmd('syntax reset') end
 vim.o.background = 'dark'
 vim.o.termguicolors = true
-vim.g.colors_name = 'polaris'
+vim.g.colors_name = 'ferrite'
 
 local c = {
   canvas = '#000000',

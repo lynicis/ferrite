@@ -1,8 +1,8 @@
-# Polaris for btop.
+# ferrite for btop.
 # Generated from palette.json - do not edit by hand.
 # Merge this into ~/.config/btop/btop.conf
 
-color_theme = "polaris"
+color_theme = "ferrite"
 
 [theme]
 theme[main_bg] = "#000000"

@@ -1,4 +1,4 @@
-# Polaris for Starship.
+# ferrite for Starship.
 # Generated from palette.json - do not edit by hand.
 # Drop-in replacement for ~/.config/starship.toml (or merge the [palettes] block).
 #
@@ -7,7 +7,7 @@
 # "themed" instead of like jcode.
 
 add_newline = false
-palette = "polaris"
+palette = "ferrite"
 command_timeout = 1000
 
 format = """
@@ -20,7 +20,7 @@ $git_status\
 $git_state\
 $character"""
 
-[palettes.polaris]
+[palettes.ferrite]
 user = "#afafaf"
 directory = "#afafaf"
 branch = "#96aa8c"
