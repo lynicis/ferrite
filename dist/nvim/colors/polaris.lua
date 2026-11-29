@@ -10,24 +10,24 @@ vim.g.colors_name = 'polaris'
 
 local c = {
   canvas = '#1b1f27',
-  surface = '#232832',
-  surface_alt = '#2a2f3a',
-  overlay = '#3c3c50',
-  border = '#64646e',
-  text = '#e6e6ee',
-  muted = '#a8adb8',
-  dim = '#787878',
+  surface = '#1f242e',
+  surface_alt = '#262c38',
+  overlay = '#32384a',
+  border = '#464650',
+  text = '#dcdce6',
+  muted = '#afafbe',
+  dim = '#8c8c96',
   faint = '#505050',
   user = '#8ab4f8',
   ai = '#81c784',
   accent = '#ba8bff',
-  system = '#ffaadc',
+  system = '#ff87c8',
   info = '#8cb4ff',
   asap = '#6ed2ff',
   queued = '#ffc107',
   success = '#64c864',
   warning = '#ffc864',
-  error = '#ff6464',
+  error = '#ff5050',
 }
 
 local groups = {

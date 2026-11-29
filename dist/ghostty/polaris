@@ -2,25 +2,25 @@
 # Generated from palette.json - do not edit by hand.
 
 background = 1b1f27
-foreground = e6e6ee
+foreground = dcdce6
 cursor-color = ba8bff
 cursor-text = 1b1f27
-selection-background = 3c3c50
-selection-foreground = e6e6ee
+selection-background = 32384a
+selection-foreground = dcdce6
 
-palette = 0=#232832
-palette = 1=#ff6464
+palette = 0=#32323c
+palette = 1=#ff5050
 palette = 2=#81c784
 palette = 3=#ffc864
 palette = 4=#8ab4f8
 palette = 5=#ba8bff
 palette = 6=#6ed2ff
-palette = 7=#dcdcd7
-palette = 8=#64646e
-palette = 9=#ff8a8a
+palette = 7=#afafbe
+palette = 8=#8c8c96
+palette = 9=#ff7a7a
 palette = 10=#9fe3a2
 palette = 11=#ffd88a
 palette = 12=#a9c8ff
 palette = 13=#d2b2ff
 palette = 14=#a5e6ff
-palette = 15=#f5f5ff
+palette = 15=#dcdce6

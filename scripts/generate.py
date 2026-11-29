@@ -8,6 +8,7 @@ dist/ is rewritten. Nothing in dist/ should be edited by hand.
 from __future__ import annotations
 
 import json
+import colorsys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -17,6 +18,84 @@ C = PALETTE["colors"]
 A = PALETTE["ansi"]
 NAME = PALETTE["name"]
 APPEARANCE = PALETTE["appearance"]
+
+# jcode paints zero panel backgrounds: every message, tool row and status line
+# sits directly on the terminal background. An omp theme expresses "terminal
+# default" as an empty string, so fills marked "terminal" become "".
+FILLS = PALETTE.get("fills", {})
+
+
+def fill(key: str) -> str:
+    """A background token: "" when jcode would paint nothing, else the hex."""
+    value = FILLS.get(key, "terminal")
+    return "" if value == "terminal" else value
+
+
+def _hls(hex_color: str) -> tuple[float, float, float]:
+    r, g, b = (int(hex_color[i : i + 2], 16) / 255 for i in (1, 3, 5))
+    return colorsys.rgb_to_hls(r, g, b)
+
+
+def _hex(h: float, l: float, s: float) -> str:
+    r, g, b = colorsys.hls_to_rgb(h, l, s)
+    return f"#{round(r * 255):02x}{round(g * 255):02x}{round(b * 255):02x}"
+
+
+def _with_lightness(hex_color: str, lightness: float, sat_scale: float = 1.0) -> str:
+    h, _l, s = _hls(hex_color)
+    return _hex(h, lightness, min(1.0, s * sat_scale))
+
+
+def light_palette() -> tuple[dict[str, str], dict[str, str]]:
+    """Derive the light variant the way jcode adapts for light terminals.
+
+    Surfaces invert to near-white paper tones, ink inverts to near-black, and
+    each accent keeps its hue but is darkened into a readable ink range. Saturation
+    is trimmed slightly so the pastel accents do not glow on white.
+    """
+    light = {
+        "canvas": "#f7f7fa",
+        "surface": "#ffffff",
+        "surface_alt": "#eeeef4",
+        "overlay": "#dfe0ea",
+        "border": "#c2c3ce",
+        "border_muted": "#e2e2ea",
+        "text": "#1a1d24",
+        "text_muted": "#4a4f5a",
+        "text_dim": "#6c7280",
+        "text_faint": "#9aa0ab",
+        "error_bg": "#f7f7fa",
+    }
+    for key in ("user", "ai", "accent", "system", "info", "asap"):
+        light[key] = _with_lightness(C[key], 0.42, 0.85)
+    # Semantic colors keep their conventional hues, darkened to read on paper.
+    light["success"] = _with_lightness(C["success"], 0.34, 0.9)
+    light["warning"] = _with_lightness(C["warning"], 0.38, 1.0)
+    light["queued"] = _with_lightness(C["queued"], 0.36, 1.0)
+    light["error"] = _with_lightness(C["error"], 0.45, 0.9)
+    light["header_icon"] = _with_lightness(C["header_icon"], 0.38, 0.8)
+    light["header_name"] = _with_lightness(C["header_name"], 0.30, 0.6)
+    light["file_link"] = light["info"]
+
+    ansi = {
+        "black": "#2a2d35",
+        "red": light["error"],
+        "green": light["ai"],
+        "yellow": light["warning"],
+        "blue": light["user"],
+        "magenta": light["accent"],
+        "cyan": light["asap"],
+        "white": "#6c7280",
+        "bright_black": "#9aa0ab",
+        "bright_red": _with_lightness(C["error"], 0.55, 0.85),
+        "bright_green": _with_lightness(C["ai"], 0.5, 0.85),
+        "bright_yellow": _with_lightness(C["warning"], 0.5, 0.95),
+        "bright_blue": _with_lightness(C["user"], 0.55, 0.8),
+        "bright_magenta": _with_lightness(C["accent"], 0.55, 0.8),
+        "bright_cyan": _with_lightness(C["asap"], 0.5, 0.8),
+        "bright_white": "#1a1d24",
+    }
+    return light, ansi
 
 
 def strip_hex(value: str) -> str:
@@ -31,17 +110,20 @@ def write(rel: str, content: str) -> None:
 
 
 # ---------------------------------------------------------------- ghostty
-def ghostty() -> None:
+def ghostty(colors=None, ansi=None, suffix="") -> None:
+    C_ = colors or C
+    A_ = ansi or A
+    NAME_ = NAME + suffix
     lines = [
-        f"# {NAME} for Ghostty",
+        f"# {NAME_} for Ghostty",
         "# Generated from palette.json - do not edit by hand.",
         "",
-        f"background = {strip_hex(C['canvas'])}",
-        f"foreground = {strip_hex(C['text'])}",
-        f"cursor-color = {strip_hex(C['accent'])}",
-        f"cursor-text = {strip_hex(C['canvas'])}",
-        f"selection-background = {strip_hex(C['overlay'])}",
-        f"selection-foreground = {strip_hex(C['text'])}",
+        f"background = {strip_hex(C_['canvas'])}",
+        f"foreground = {strip_hex(C_['text'])}",
+        f"cursor-color = {strip_hex(C_['accent'])}",
+        f"cursor-text = {strip_hex(C_['canvas'])}",
+        f"selection-background = {strip_hex(C_['overlay'])}",
+        f"selection-foreground = {strip_hex(C_['text'])}",
         "",
     ]
     order = [
@@ -50,14 +132,17 @@ def ghostty() -> None:
         "bright_blue", "bright_magenta", "bright_cyan", "bright_white",
     ]
     for index, key in enumerate(order):
-        lines.append(f"palette = {index}=#{strip_hex(A[key])}")
-    write("ghostty/polaris", "\n".join(lines) + "\n")
+        lines.append(f"palette = {index}=#{strip_hex(A_[key])}")
+    write(f"ghostty/polaris{suffix}", "\n".join(lines) + "\n")
 
 
 # ---------------------------------------------------------------- omp
-def omp() -> None:
+def omp(colors=None, ansi=None, suffix="") -> None:
     # omp's theme format: named vars plus semantic color keys.
     # See @oh-my-pi/pi-tui/src/theme/schema.ts for the full key list.
+    C = colors if colors is not None else PALETTE["colors"]
+    A = ansi if ansi is not None else PALETTE["ansi"]
+    NAME = PALETTE["name"] + suffix
     theme = {
         "name": NAME,
         "vars": {
@@ -156,13 +241,15 @@ def omp() -> None:
             "subagent4": "queued",
             "subagent5": "asap",
             "subagent6": "system",
-            "selectedBg": "overlay",
-            "userMessageBg": "surface",
-            "customMessageBg": "surfaceAlt",
-            "toolPendingBg": "surface",
-            "toolSuccessBg": "surface",
-            "toolErrorBg": "errorBg",
-            "statusLineBg": "surface",
+            # jcode paints none of these: text sits on the terminal background.
+            # "" is omp's "terminal default", so the panels disappear.
+            "selectedBg": fill("selection"),
+            "userMessageBg": fill("user_message"),
+            "customMessageBg": fill("custom_message"),
+            "toolPendingBg": fill("tool_pending"),
+            "toolSuccessBg": fill("tool_success"),
+            "toolErrorBg": fill("tool_error"),
+            "statusLineBg": fill("status_line"),
         },
         "export": {
             "pageBg": "canvas",
@@ -183,7 +270,10 @@ def omp() -> None:
             ],
         },
     }
-    write("omp/polaris.json", json.dumps(theme, indent=2) + "\n")
+    write(f"omp/polaris{suffix}.json", json.dumps(theme, indent=2) + "\n")
+
+    if suffix:
+        return  # the status line is shared; only the dark theme writes it
 
     # jcode-style status line: one plain right-aligned row, no separators, no
     # fill, no hook banner. Applied by scripts/install.sh via `omp config set`.
@@ -546,6 +636,9 @@ def main() -> None:
     print(f"Generating {NAME} themes from palette.json")
     ghostty()
     omp()
+    light_colors, light_ansi = light_palette()
+    ghostty(light_colors, light_ansi, suffix="-light")
+    omp(light_colors, light_ansi, suffix="-light")
     jcode()
     starship()
     nvim()

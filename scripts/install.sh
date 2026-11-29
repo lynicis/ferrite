@@ -38,7 +38,8 @@ install_ghostty() {
   local dir="${XDG_CONFIG_HOME:-$HOME/.config}/ghostty"
   mkdir -p "$dir/themes"
   cp "$DIST/ghostty/polaris" "$dir/themes/polaris"
-  say "installed $dir/themes/polaris"
+  [[ -f "$DIST/ghostty/polaris-light" ]] && cp "$DIST/ghostty/polaris-light" "$dir/themes/polaris-light"
+  say "installed $dir/themes/polaris (and polaris-light)"
 
   # macOS Ghostty reads App Support, not the XDG path. Prefer whichever config
   # already exists there so we never theme a file Ghostty ignores.

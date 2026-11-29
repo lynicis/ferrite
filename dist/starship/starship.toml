@@ -24,11 +24,11 @@ staged = "#64c864"
 modified = "#ffc107"
 untracked = "#ba8bff"
 clean = "#64c864"
-behind = "#a8adb8"
-error = "#ff6464"
+behind = "#afafbe"
+error = "#ff5050"
 python = "#ffc864"
 state = "#8cb4ff"
-label = "#a8adb8"
+label = "#afafbe"
 
 [username]
 show_always = true

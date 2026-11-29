@@ -2,10 +2,42 @@
 
 One dark palette, generated into the config format of every tool I use.
 
-Polaris is a cool blue-violet terminal palette: near-black navy canvas, soft
-aluminum text, electric blue for structure, purple for accent, green for the
-agent, pink for notices. It was designed to make an agentic coding TUI feel calm
-and readable for long sessions.
+Polaris is a cool blue-slate terminal palette: near-black navy canvas, blue-tinted
+gray ink, electric blue for structure, purple for accent, green for the agent,
+pink for notices. It is a faithful copy of how jcode actually renders, so an
+agentic TUI built on it feels calm and readable for long sessions.
+
+## Matching jcode
+
+The palette is not invented. It was sampled from a live jcode session captured
+through a pty, then cross-checked against the `rgb(...)` literals in
+`crates/jcode-tui-style/src/palette_literals.rs` in the jcode source. Two
+findings drove the design:
+
+1. **jcode paints zero background fills.** A real session emitted `38;2;…`
+   (foreground) escapes and not a single `48;2;…` (background) escape. Every
+   message, tool row and status line sits on the terminal background. Themes in
+   `dist/` therefore mark panel fills as `terminal`, and omp receives `""`.
+2. **The ink is blue-slate, not neutral gray.** Measured values, now used
+   verbatim:
+
+   | Role | jcode on screen | Polaris |
+   | --- | --- | --- |
+   | border | `rgb(70,70,80)` | `#464650` |
+   | dim | `rgb(140,140,150)` | `#8c8c96` |
+   | muted | `rgb(175,175,190)` | `#afafbe` |
+   | faint | `rgb(80,80,80)` | `#505050` |
+   | user | `rgb(138,180,248)` | `#8ab4f8` |
+   | success | `rgb(100,200,100)` | `#64c864` |
+   | error | `rgb(255,80,80)` | `#ff5050` |
+   | system | `rgb(255,135,200)` | `#ff87c8` |
+
+   Note how low the chroma is outside the accents: 4-10% saturation on every
+   neutral. A neutral-gray ramp is what makes a theme look "generic" next to
+   jcode; a blue-tinted one is what makes it look like jcode.
+
+A light variant (`polaris-light`) is derived from the same hues the way jcode
+adapts for light terminals, for anyone who prefers a paper background.
 
 ## Why a repo
 
@@ -48,7 +80,7 @@ adds to `config`, `.zshrc`, and `config.toml` are marked and inserted only once.
 
 | Tool | Where it lands | Activation |
 | --- | --- | --- |
-| Ghostty | `~/.config/ghostty/themes/polaris` | `theme = polaris` added to `config` |
+| Ghostty | `~/.config/ghostty/themes/polaris` (+ `polaris-light`) | `theme = polaris` added to `config` |
 | oh-my-pi | `~/.omp/agent/themes/polaris.json` + `dist/omp/statusline.json` | applied by the installer via `omp config set` |
 | jcode | `[display.colors]` in `~/.jcode/config.toml` | applies live, or on next launch |
 | Starship | `~/.config/starship.toml` | next prompt |
