@@ -66,12 +66,22 @@ def light_palette() -> tuple[dict[str, str], dict[str, str]]:
         "text_faint": "#9aa0ab",
         "error_bg": "#f7f7fa",
     }
-    for key in ("user", "ai", "accent", "system", "info", "asap"):
-        light[key] = _with_lightness(C[key], 0.42, 0.85)
+    # Lightness is tuned per role so every accent clears 4.5:1 on paper while
+    # keeping its hue. Cyan is the worst offender (it is the brightest hue).
+    accent_lightness = {
+        "user": 0.42,
+        "ai": 0.34,
+        "accent": 0.42,
+        "system": 0.42,
+        "info": 0.40,
+        "asap": 0.34,
+    }
+    for key, lightness in accent_lightness.items():
+        light[key] = _with_lightness(C[key], lightness, 0.85)
     # Semantic colors keep their conventional hues, darkened to read on paper.
-    light["success"] = _with_lightness(C["success"], 0.34, 0.9)
-    light["warning"] = _with_lightness(C["warning"], 0.38, 1.0)
-    light["queued"] = _with_lightness(C["queued"], 0.36, 1.0)
+    light["success"] = _with_lightness(C["success"], 0.26, 0.9)
+    light["warning"] = _with_lightness(C["warning"], 0.30, 1.0)
+    light["queued"] = _with_lightness(C["queued"], 0.28, 1.0)
     light["error"] = _with_lightness(C["error"], 0.45, 0.9)
     light["header_icon"] = _with_lightness(C["header_icon"], 0.38, 0.8)
     light["header_name"] = _with_lightness(C["header_name"], 0.30, 0.6)
@@ -242,8 +252,10 @@ def omp(colors=None, ansi=None, suffix="") -> None:
             "subagent5": "asap",
             "subagent6": "system",
             # jcode paints none of these: text sits on the terminal background.
-            # "" is omp's "terminal default", so the panels disappear.
-            "selectedBg": fill("selection"),
+            # "" is omp's "terminal default", so the panels disappear. Selection
+            # is the one fill that must exist, and it follows the palette's own
+            # overlay so the light variant gets a light one.
+            "selectedBg": C["overlay"] if suffix else fill("selection"),
             "userMessageBg": fill("user_message"),
             "customMessageBg": fill("custom_message"),
             "toolPendingBg": fill("tool_pending"),
