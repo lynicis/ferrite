@@ -1,17 +1,17 @@
 {
-  "$comment": "Polaris: single source of truth. Every tool theme in dist/ is generated from this file by scripts/generate.py. Values are sampled from a real jcode session (see README 'Matching jcode'). Edit here, then run `make`.",
+  "$comment": "Polaris: single source of truth. Every tool theme in dist/ is generated from this file by scripts/generate.py. Neutrals are sampled from a live jcode session (natural grey, no color cast) and the canvas is black. Edit here, then run `make`.",
   "name": "polaris",
   "appearance": "dark",
   "colors": {
-    "canvas": "#1b1f27",
-    "surface": "#1f242e",
-    "surface_alt": "#262c38",
-    "overlay": "#32384a",
-    "border": "#464650",
-    "border_muted": "#32323c",
-    "text": "#dcdce6",
-    "text_muted": "#afafbe",
-    "text_dim": "#8c8c96",
+    "canvas": "#000000",
+    "surface": "#121212",
+    "surface_alt": "#1a1a1a",
+    "overlay": "#2e2e2e",
+    "border": "#464646",
+    "border_muted": "#2b2b2b",
+    "text": "#dcdcdc",
+    "text_muted": "#afafaf",
+    "text_dim": "#8c8c8c",
     "text_faint": "#505050",
     "user": "#8ab4f8",
     "ai": "#81c784",
@@ -23,28 +23,29 @@
     "success": "#64c864",
     "warning": "#ffc864",
     "error": "#ff5050",
-    "error_bg": "#1b1f27",
+    "error_bg": "#000000",
     "header_icon": "#78d2e6",
     "header_name": "#bed2eb",
-    "file_link": "#8cb4ff"
+    "file_link": "#8cb4ff",
+    "branch_muted": "#96aa8c"
   },
   "ansi": {
-    "black": "#32323c",
+    "black": "#3a3a3a",
     "red": "#ff5050",
     "green": "#81c784",
     "yellow": "#ffc864",
     "blue": "#8ab4f8",
     "magenta": "#ba8bff",
     "cyan": "#6ed2ff",
-    "white": "#afafbe",
-    "bright_black": "#8c8c96",
+    "white": "#afafaf",
+    "bright_black": "#8c8c8c",
     "bright_red": "#ff7a7a",
     "bright_green": "#9fe3a2",
     "bright_yellow": "#ffd88a",
     "bright_blue": "#a9c8ff",
     "bright_magenta": "#d2b2ff",
     "bright_cyan": "#a5e6ff",
-    "bright_white": "#dcdce6"
+    "bright_white": "#dcdcdc"
   },
   "fills": {
     "$comment": "jcode paints no panel backgrounds at all; text sits on the terminal background. Tools that can express that should use these instead of a surface color.",
@@ -54,6 +55,6 @@
     "tool_success": "terminal",
     "tool_error": "terminal",
     "status_line": "terminal",
-    "selection": "#32384a"
+    "selection": "overlay"
   }
 }

@@ -1,6 +1,10 @@
 # Polaris for Starship.
 # Generated from palette.json - do not edit by hand.
 # Drop-in replacement for ~/.config/starship.toml (or merge the [palettes] block).
+#
+# Mirrors jcode's status line: the facts are neutral greys and only git state
+# carries color. Coloring the user or path blue is what makes a prompt read as
+# "themed" instead of like jcode.
 
 add_newline = false
 palette = "polaris"
@@ -17,18 +21,19 @@ $git_state\
 $character"""
 
 [palettes.polaris]
-user = "#8ab4f8"
-directory = "#81c784"
-branch = "#6ed2ff"
+user = "#afafaf"
+directory = "#afafaf"
+branch = "#96aa8c"
 staged = "#64c864"
 modified = "#ffc107"
-untracked = "#ba8bff"
+untracked = "#afafaf"
 clean = "#64c864"
-behind = "#afafbe"
+behind = "#8c8c8c"
 error = "#ff5050"
-python = "#ffc864"
-state = "#8cb4ff"
-label = "#afafbe"
+python = "#96aa8c"
+state = "#8c8c8c"
+label = "#8c8c8c"
+prompt = "#ff87c8"
 
 [username]
 show_always = true
@@ -67,7 +72,7 @@ style = "state"
 format = "performing a [$state( $progress_current/$progress_total)]($style) "
 
 [character]
-success_symbol = "[λ](branch) "
+success_symbol = "[λ](prompt) "
 error_symbol = "[λ](bold error) "
 
 [direnv]

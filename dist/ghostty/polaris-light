@@ -1,26 +1,26 @@
 # polaris-light for Ghostty
 # Generated from palette.json - do not edit by hand.
 
-background = f7f7fa
-foreground = 1a1d24
+background = f7f7f7
+foreground = 1a1a1a
 cursor-color = 5a10c6
-cursor-text = f7f7fa
-selection-background = dfe0ea
-selection-foreground = 1a1d24
+cursor-text = f7f7f7
+selection-background = dfdfdf
+selection-foreground = 1a1a1a
 
-palette = 0=#2a2d35
+palette = 0=#2a2a2a
 palette = 1=#da0b0b
 palette = 2=#3a733d
 palette = 3=#996300
 palette = 4=#1a58bc
 palette = 5=#5a10c6
 palette = 6=#0d73a0
-palette = 7=#6c7280
-palette = 8=#9aa0ab
+palette = 7=#6c6c6c
+palette = 8=#9a9a9a
 palette = 9=#ee2b2b
 palette = 10=#56a959
 palette = 11=#f9a306
 palette = 12=#3b79de
 palette = 13=#7b30e8
 palette = 14=#19a6e6
-palette = 15=#1a1d24
+palette = 15=#1a1a1a

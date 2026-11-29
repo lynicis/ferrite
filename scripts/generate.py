@@ -26,9 +26,15 @@ FILLS = PALETTE.get("fills", {})
 
 
 def fill(key: str) -> str:
-    """A background token: "" when jcode would paint nothing, else the hex."""
+    """A background token: "" when jcode would paint nothing, else the hex.
+
+    A fill may name another palette role (e.g. "overlay") instead of a literal
+    hex, so the selection highlight follows the neutral ramp.
+    """
     value = FILLS.get(key, "terminal")
-    return "" if value == "terminal" else value
+    if value == "terminal":
+        return ""
+    return C.get(value, value)
 
 
 def _hls(hex_color: str) -> tuple[float, float, float]:
@@ -54,17 +60,17 @@ def light_palette() -> tuple[dict[str, str], dict[str, str]]:
     is trimmed slightly so the pastel accents do not glow on white.
     """
     light = {
-        "canvas": "#f7f7fa",
+        "canvas": "#f7f7f7",
         "surface": "#ffffff",
-        "surface_alt": "#eeeef4",
-        "overlay": "#dfe0ea",
-        "border": "#c2c3ce",
-        "border_muted": "#e2e2ea",
-        "text": "#1a1d24",
-        "text_muted": "#4a4f5a",
-        "text_dim": "#6c7280",
-        "text_faint": "#9aa0ab",
-        "error_bg": "#f7f7fa",
+        "surface_alt": "#eeeeee",
+        "overlay": "#dfdfdf",
+        "border": "#c2c2c2",
+        "border_muted": "#e2e2e2",
+        "text": "#1a1a1a",
+        "text_muted": "#4a4a4a",
+        "text_dim": "#6c6c6c",
+        "text_faint": "#9a9a9a",
+        "error_bg": "#f7f7f7",
     }
     # Lightness is tuned per role so every accent clears 4.5:1 on paper while
     # keeping its hue. Cyan is the worst offender (it is the brightest hue).
@@ -88,22 +94,22 @@ def light_palette() -> tuple[dict[str, str], dict[str, str]]:
     light["file_link"] = light["info"]
 
     ansi = {
-        "black": "#2a2d35",
+        "black": "#2a2a2a",
         "red": light["error"],
         "green": light["ai"],
         "yellow": light["warning"],
         "blue": light["user"],
         "magenta": light["accent"],
         "cyan": light["asap"],
-        "white": "#6c7280",
-        "bright_black": "#9aa0ab",
+        "white": "#6c6c6c",
+        "bright_black": "#9a9a9a",
         "bright_red": _with_lightness(C["error"], 0.55, 0.85),
         "bright_green": _with_lightness(C["ai"], 0.5, 0.85),
         "bright_yellow": _with_lightness(C["warning"], 0.5, 0.95),
         "bright_blue": _with_lightness(C["user"], 0.55, 0.8),
         "bright_magenta": _with_lightness(C["accent"], 0.55, 0.8),
         "bright_cyan": _with_lightness(C["asap"], 0.5, 0.8),
-        "bright_white": "#1a1d24",
+        "bright_white": "#1a1a1a",
     }
     return light, ansi
 
@@ -346,6 +352,10 @@ def starship() -> None:
     content = f"""# Polaris for Starship.
 # Generated from palette.json - do not edit by hand.
 # Drop-in replacement for ~/.config/starship.toml (or merge the [palettes] block).
+#
+# Mirrors jcode's status line: the facts are neutral greys and only git state
+# carries color. Coloring the user or path blue is what makes a prompt read as
+# "themed" instead of like jcode.
 
 add_newline = false
 palette = "polaris"
@@ -362,18 +372,19 @@ $git_state\\
 $character\"\"\"
 
 [palettes.polaris]
-user = "{s('user')}"
-directory = "{s('ai')}"
-branch = "{s('asap')}"
+user = "{s('text_muted')}"
+directory = "{s('text_muted')}"
+branch = "{s('branch_muted')}"
 staged = "{s('success')}"
 modified = "{s('queued')}"
-untracked = "{s('accent')}"
+untracked = "{s('text_muted')}"
 clean = "{s('success')}"
-behind = "{s('text_muted')}"
+behind = "{s('text_dim')}"
 error = "{s('error')}"
-python = "{s('warning')}"
-state = "{s('info')}"
-label = "{s('text_muted')}"
+python = "{s('branch_muted')}"
+state = "{s('text_dim')}"
+label = "{s('text_dim')}"
+prompt = "{s('system')}"
 
 [username]
 show_always = true
@@ -412,13 +423,15 @@ style = "state"
 format = "performing a [$state( $progress_current/$progress_total)]($style) "
 
 [character]
-success_symbol = "[λ](branch) "
+success_symbol = "[λ](prompt) "
 error_symbol = "[λ](bold error) "
 
 [direnv]
 disabled = false
 """
     write("starship/starship.toml", content)
+
+
 
 
 # ---------------------------------------------------------------- nvim
@@ -671,46 +684,46 @@ def jj() -> None:
         # generic commit labels (status, diff side)
         ("commit", "text"),
         ("commit node", "success"),
-        ("commit change_id", "accent"),
-        ("commit commit_id", "user"),
+        ("commit change_id", "text_dim"),
+        ("commit commit_id", "text_muted"),
         ("commit description", "text"),
         ("commit empty", "warning"),
         ("commit author", "text_muted"),
         ("commit committer timestamp", "text_dim"),
-        ("commit bookmarks", "asap"),
+        ("commit bookmarks", "branch_muted"),
         ("commit separator", "border"),
         # the working-copy row has its own label path
         ("commit working_copy", "ai"),
-        ("commit working_copy change_id", "accent"),
-        ("commit working_copy commit_id", "user"),
+        ("commit working_copy change_id", "text_dim"),
+        ("commit working_copy commit_id", "text_muted"),
         ("commit working_copy description", "text"),
         ("commit working_copy empty", "warning"),
         ("commit working_copy author", "text_muted"),
         ("commit working_copy committer timestamp", "text_dim"),
-        ("commit working_copy bookmarks", "asap"),
+        ("commit working_copy bookmarks", "branch_muted"),
         # log lines
         ("log commit", "text"),
         ("log commit node", "success"),
-        ("log commit change_id", "accent"),
-        ("log commit commit_id", "user"),
+        ("log commit change_id", "text_dim"),
+        ("log commit commit_id", "text_muted"),
         ("log commit author", "text_muted"),
         ("log commit committer timestamp", "text_dim"),
         ("log commit description", "text"),
         ("log commit empty", "warning"),
-        ("log commit root", "info"),
-        ("log commit bookmarks", "asap"),
+        ("log commit root", "text_dim"),
+        ("log commit bookmarks", "branch_muted"),
         ("log graph", "border"),
         # diffs
         ("diff", "text"),
         ("diff color_words added", "success"),
         ("diff color_words removed", "error"),
         ("diff color_words context", "text_muted"),
-        ("diff color_words header", "accent"),
-        ("diff summary", "info"),
-        ("diff file_header", "accent"),
-        ("diff hunk_header", "info"),
+        ("diff color_words header", "text_muted"),
+        ("diff summary", "text_muted"),
+        ("diff file_header", "text"),
+        ("diff hunk_header", "text_muted"),
         # operations log
-        ("op_log operation id", "asap"),
+        ("op_log operation id", "text_dim"),
         ("op_log operation description", "text"),
         ("op_log operation time", "text_dim"),
         ("op_log operation user", "ai"),

@@ -2,10 +2,10 @@
 
 One dark palette, generated into the config format of every tool I use.
 
-Polaris is a cool blue-slate terminal palette: near-black navy canvas, blue-tinted
-gray ink, electric blue for structure, purple for accent, green for the agent,
-pink for notices. It is a faithful copy of how jcode actually renders, so an
-agentic TUI built on it feels calm and readable for long sessions.
+Polaris is a neutral terminal palette: pure black canvas, natural (untinted)
+grey ink, and color only where it carries meaning: blue for the user, green for
+the agent, purple for accent, pink for notices. It follows how jcode actually
+renders, so an agentic TUI built on it feels calm and readable for long sessions.
 
 ## Matching jcode
 
@@ -18,23 +18,28 @@ findings drove the design:
    (foreground) escapes and not a single `48;2;…` (background) escape. Every
    message, tool row and status line sits on the terminal background. Themes in
    `dist/` therefore mark panel fills as `terminal`, and omp receives `""`.
-2. **The ink is blue-slate, not neutral gray.** Measured values, now used
-   verbatim:
+2. **The ink is low-chroma grey, and color is rationed.** Measured values:
 
    | Role | jcode on screen | Polaris |
    | --- | --- | --- |
-   | border | `rgb(70,70,80)` | `#464650` |
-   | dim | `rgb(140,140,150)` | `#8c8c96` |
-   | muted | `rgb(175,175,190)` | `#afafbe` |
+   | border | `rgb(70,70,80)` | `#464646` |
+   | dim | `rgb(140,140,150)` | `#8c8c8c` |
+   | muted | `rgb(175,175,190)` | `#afafaf` |
    | faint | `rgb(80,80,80)` | `#505050` |
    | user | `rgb(138,180,248)` | `#8ab4f8` |
    | success | `rgb(100,200,100)` | `#64c864` |
    | error | `rgb(255,80,80)` | `#ff5050` |
    | system | `rgb(255,135,200)` | `#ff87c8` |
+   | branch | `rgb(150,170,140)` | `#96aa8c` |
 
-   Note how low the chroma is outside the accents: 4-10% saturation on every
-   neutral. A neutral-gray ramp is what makes a theme look "generic" next to
-   jcode; a blue-tinted one is what makes it look like jcode.
+   The neutrals are deliberately flat (`#dcdcdc`, `#afafaf`, `#8c8c8c`,
+   `#464646`): equal RGB channels, no blue cast. What makes a tool look like
+   jcode is *not* a tinted grey, and not a colored prompt: it is a gray ramp
+   plus color reserved for git state, errors and the agent. A prompt whose
+   username and path are blue reads as "someone's theme", not as jcode.
+
+The canvas is `#000000` so a terminal and an app agree on black, and the
+selection is a neutral `#2e2e2e` lift.
 
 A light variant (`polaris-light`) is derived from the same hues the way jcode
 adapts for light terminals, for anyone who prefers a paper background.
@@ -160,28 +165,30 @@ re-run `make && ./scripts/install.sh omp`.
 
 | Role | Hex | Used for |
 | --- | --- | --- |
-| canvas | `#1b1f27` | terminal background, editor background |
-| surface | `#232832` | user-message panels, status line |
-| surface_alt | `#2a2f3a` | cursor line, floats, secondary panels |
-| overlay | `#3c3c50` | selection |
-| border | `#64646e` | borders and rules |
-| text | `#e6e6ee` | primary text |
-| text_muted | `#a8adb8` | labels, secondary text |
-| text_dim | `#787878` | comments, tool output |
+| canvas | `#000000` | terminal / editor background |
+| surface | `#121212` | lifted panels (used sparingly) |
+| surface_alt | `#1a1a1a` | cursor line, floats |
+| overlay | `#2e2e2e` | selection |
+| border | `#464646` | borders and rules |
+| border_muted | `#2b2b2b` | divider lines |
+| text | `#dcdcdc` | primary text |
+| text_muted | `#afafaf` | labels, paths |
+| text_dim | `#8c8c8c` | comments, tool output, change ids |
 | text_faint | `#505050` | line numbers, hints |
-| user | `#8ab4f8` | user input accent, prompts |
+| user | `#8ab4f8` | user accent |
 | ai | `#81c784` | assistant accent, strings, functions |
-| accent | `#ba8bff` | brand accent, keywords, selection |
-| system | `#ffaadc` | system notices, operators |
+| accent | `#ba8bff` | brand accent, keywords |
+| system | `#ff87c8` | system notices, prompt glyph |
 | info | `#8cb4ff` | informational highlights, types |
-| asap | `#6ed2ff` | numbers, links, spinners |
-| queued | `#ffc107` | queued work, constants, warnings-adjacent |
+| asap | `#6ed2ff` | numbers, spinners |
+| queued | `#ffc107` | queued work, constants |
 | success | `#64c864` | additions, clean git |
 | warning | `#ffc864` | warnings, dirty git |
-| error | `#ff6464` | errors, deletions |
-| header_icon | `#78d2e6` | agent header icon, types |
-| header_name | `#bed2eb` | model name, paths |
-| file_link | `#b4c8ff` | clickable file paths |
+| error | `#ff5050` | errors, deletions |
+| header_icon | `#78d2e6` | header icon |
+| header_name | `#bed2eb` | model name |
+| file_link | `#8cb4ff` | file paths in prose |
+| branch_muted | `#96aa8c` | git branch, jj bookmarks |
 
 ## Adding a tool
 
