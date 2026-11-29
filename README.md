@@ -1,0 +1,100 @@
+# Polaris
+
+One dark palette, generated into the config format of every tool I use.
+
+Polaris is a cool blue-violet terminal palette: near-black navy canvas, soft
+aluminum text, electric blue for structure, purple for accent, green for the
+agent, pink for notices. It was designed to make an agentic coding TUI feel calm
+and readable for long sessions.
+
+## Why a repo
+
+A theme that lives in seven config files rots. Edit one, forget the others, and
+your Ghostty background no longer matches your prompt, your editor, or your
+pickers. Polaris keeps a **single source of truth** in `palette.json` and
+generates every artifact from it. Change one hex value, run `make`, and the whole
+toolchain updates together.
+
+```
+palette.json  --->  scripts/generate.py  --->  dist/{ghostty,omp,jcode,starship,nvim,fzf,btop}
+```
+
+## Install
+
+```bash
+git clone <this repo> ~/Projects/polaris
+cd ~/Projects/polaris
+make                 # regenerate dist/ from palette.json
+./scripts/install.sh all
+```
+
+Install one tool at a time if you prefer:
+
+```bash
+./scripts/install.sh ghostty
+./scripts/install.sh omp
+./scripts/install.sh jcode
+./scripts/install.sh starship
+./scripts/install.sh nvim
+./scripts/install.sh fzf
+./scripts/install.sh btop
+```
+
+Every file the installer overwrites is backed up beside itself as
+`*.polaris-backup-<timestamp>`. Re-running the installer is safe: the blocks it
+adds to `config`, `.zshrc`, and `config.toml` are marked and inserted only once.
+
+### Tool notes
+
+| Tool | Where it lands | Activation |
+| --- | --- | --- |
+| Ghostty | `~/.config/ghostty/themes/polaris` | `theme = polaris` added to `config` |
+| oh-my-pi | `~/.omp/agent/themes/polaris.json` | `omp config set theme.dark polaris` |
+| jcode | `[display.colors]` in `~/.jcode/config.toml` | applies live, or on next launch |
+| Starship | `~/.config/starship.toml` | next prompt |
+| Neovim | `~/.config/nvim/colors/polaris.lua` | LazyVim picks it up via `lua/plugins/polaris.lua` |
+| fzf | `~/.config/polaris/fzf.sh`, sourced from `.zshrc` | new shell |
+| btop | `~/.config/btop/themes/polaris.theme` | `color_theme = "polaris"` in `btop.conf` |
+
+## Editing
+
+1. Change values in `palette.json` (foregrounds under `colors`, terminal ANSI
+   slots under `ansi`).
+2. `make`
+3. `./scripts/install.sh all`
+
+Do not edit files in `dist/`; they are overwritten.
+
+## The palette
+
+| Role | Hex | Used for |
+| --- | --- | --- |
+| canvas | `#1b1f27` | terminal background, editor background |
+| surface | `#232832` | user-message panels, status line |
+| surface_alt | `#2a2f3a` | cursor line, floats, secondary panels |
+| overlay | `#3c3c50` | selection |
+| border | `#64646e` | borders and rules |
+| text | `#e6e6ee` | primary text |
+| text_muted | `#a8adb8` | labels, secondary text |
+| text_dim | `#787878` | comments, tool output |
+| text_faint | `#505050` | line numbers, hints |
+| user | `#8ab4f8` | user input accent, prompts |
+| ai | `#81c784` | assistant accent, strings, functions |
+| accent | `#ba8bff` | brand accent, keywords, selection |
+| system | `#ffaadc` | system notices, operators |
+| info | `#8cb4ff` | informational highlights, types |
+| asap | `#6ed2ff` | numbers, links, spinners |
+| queued | `#ffc107` | queued work, constants, warnings-adjacent |
+| success | `#64c864` | additions, clean git |
+| warning | `#ffc864` | warnings, dirty git |
+| error | `#ff6464` | errors, deletions |
+| header_icon | `#78d2e6` | agent header icon, types |
+| header_name | `#bed2eb` | model name, paths |
+| file_link | `#b4c8ff` | clickable file paths |
+
+## Adding a tool
+
+Add a renderer function to `scripts/generate.py`, a writer to
+`dist/<tool>/`, and an `install_<tool>` function to `scripts/install.sh`.
+Everything reads from the same `C`/`A` dicts, so a new tool inherits the whole
+palette for free.
