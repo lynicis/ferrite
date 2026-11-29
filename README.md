@@ -55,6 +55,40 @@ adds to `config`, `.zshrc`, and `config.toml` are marked and inserted only once.
 | Neovim | `~/.config/nvim/colors/polaris.lua` | LazyVim picks it up via `lua/plugins/polaris.lua` |
 | fzf | `~/.config/polaris/fzf.sh`, sourced from `.zshrc` | new shell |
 | btop | `~/.config/btop/themes/polaris.theme` | `color_theme = "polaris"` in `btop.conf` |
+| gitui | `~/.config/gitui/theme.ron` | loaded automatically at startup |
+| jj | `[colors]` block in `~/.config/jj/config.toml` | next `jj` command |
+
+### Verified effective state
+
+Config files on disk are not proof a tool is themed. Polaris was checked against
+what each tool actually resolved:
+
+| Tool | Check | Result |
+| --- | --- | --- |
+| Ghostty | `ghostty +show-config` | background `#1b1f27`, Polaris palette |
+| oh-my-pi | `omp config get theme.dark` | `polaris` |
+| Neovim | `nvim --headless "+lua print(vim.g.colors_name)"` | `polaris` |
+| Starship | `starship prompt` | emits `#8ab4f8` user, `#81c784` dir |
+| gitui | pty capture of a live run | emits `38;2;186;139;255` etc. |
+| jj | `jj --color always log` in a scratch repo | emits `38;2;186;139;255`, `38;2;100;200;100` |
+| jcode | `[display.colors]` table parsed | 22 roles |
+
+Three traps worth remembering:
+
+- **Ghostty on macOS reads `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`**,
+  not `~/.config/ghostty/config`. Writing the XDG path silently does nothing.
+  This repo's installer now follows `XDG_CONFIG_HOME` and prints a warning when
+  the Application Support path is a different file.
+- **gitui rejects bare `Rgb` tuples** like `Some((186, 139, 255))` and silently
+  falls back to its default theme. The theme must use `Some(Rgb(186, 139, 255))`,
+  and a single unknown key (e.g. `line_break`, which is a symbol not a color)
+  silently rejects the whole file.
+- **jj matches color keys against the full label path**, so a key must read
+  `"log commit change_id"`, not `"change_id"`. Duplicate keys are a hard TOML
+  parse error, so the installer replaces a marked block instead of appending.
+
+Tools with no Polaris target: `bat`, `delta`, `lazygit`, `tmux`, `helix`,
+`yazi`, `zellij` (not installed), and `btop` (theme staged, app not installed).
 
 ## Editing
 

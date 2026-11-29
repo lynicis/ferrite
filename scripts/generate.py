@@ -504,6 +504,44 @@ theme[upload_end] = "{C['queued']}"
     write("btop/polaris.theme", content)
 
 
+# ---------------------------------------------------------------- gitui
+def gitui() -> None:
+    # gitui's theme.ron uses some(Rgb(r, g, b)); bare tuples are rejected and
+    # gitui silently falls back to its default theme, so keep the Rgb wrapper.
+    def rgb(key: str) -> str:
+        r, g, b = (int(C[key][i : i + 2], 16) for i in (1, 3, 5))
+        return f"Rgb({r}, {g}, {b})"
+
+    entries = [
+        ("selected_tab", "accent"),
+        ("command_fg", "text"),
+        ("selection_bg", "overlay"),
+        ("selection_fg", "text"),
+        ("cmdbar_bg", "surface"),
+        ("disabled_fg", "text_dim"),
+        ("diff_line_add", "success"),
+        ("diff_line_delete", "error"),
+        ("diff_file_added", "ai"),
+        ("diff_file_removed", "error"),
+        ("diff_file_moved", "accent"),
+        ("diff_file_modified", "warning"),
+        ("commit_hash", "queued"),
+        ("commit_time", "asap"),
+        ("commit_author", "ai"),
+        ("danger_fg", "error"),
+        ("push_gauge_bg", "surface"),
+        ("push_gauge_fg", "text"),
+        ("tag_fg", "system"),
+        ("branch_fg", "asap"),
+        ("block_title_focused", "accent"),
+    ]
+    lines = ["// Polaris for gitui.", "// Generated from palette.json - do not edit by hand.", "("]
+    for key, color in entries:
+        lines.append(f"  {key}: Some({rgb(color)}),")
+    lines.append(")")
+    write("gitui/polaris.ron", "\n".join(lines) + "\n")
+
+
 def main() -> None:
     print(f"Generating {NAME} themes from palette.json")
     ghostty()
@@ -513,7 +551,77 @@ def main() -> None:
     nvim()
     fzf()
     btop()
+    gitui()
+    jj()
     print("Done.")
+
+
+# ---------------------------------------------------------------- jj
+def jj() -> None:
+    # jj matches a config key against the full label path (or a prefix of it),
+    # so keys look like "log commit mutable change_id". Duplicate keys are a
+    # hard TOML error, which is why the table below is spelled out rather than
+    # assembled from a broad prefix plus overrides.
+    entries = [
+        # generic commit labels (status, diff side)
+        ("commit", "text"),
+        ("commit node", "success"),
+        ("commit change_id", "accent"),
+        ("commit commit_id", "user"),
+        ("commit description", "text"),
+        ("commit empty", "warning"),
+        ("commit author", "text_muted"),
+        ("commit committer timestamp", "text_dim"),
+        ("commit bookmarks", "asap"),
+        ("commit separator", "border"),
+        # the working-copy row has its own label path
+        ("commit working_copy", "ai"),
+        ("commit working_copy change_id", "accent"),
+        ("commit working_copy commit_id", "user"),
+        ("commit working_copy description", "text"),
+        ("commit working_copy empty", "warning"),
+        ("commit working_copy author", "text_muted"),
+        ("commit working_copy committer timestamp", "text_dim"),
+        ("commit working_copy bookmarks", "asap"),
+        # log lines
+        ("log commit", "text"),
+        ("log commit node", "success"),
+        ("log commit change_id", "accent"),
+        ("log commit commit_id", "user"),
+        ("log commit author", "text_muted"),
+        ("log commit committer timestamp", "text_dim"),
+        ("log commit description", "text"),
+        ("log commit empty", "warning"),
+        ("log commit root", "info"),
+        ("log commit bookmarks", "asap"),
+        ("log graph", "border"),
+        # diffs
+        ("diff", "text"),
+        ("diff color_words added", "success"),
+        ("diff color_words removed", "error"),
+        ("diff color_words context", "text_muted"),
+        ("diff color_words header", "accent"),
+        ("diff summary", "info"),
+        ("diff file_header", "accent"),
+        ("diff hunk_header", "info"),
+        # operations log
+        ("op_log operation id", "asap"),
+        ("op_log operation description", "text"),
+        ("op_log operation time", "text_dim"),
+        ("op_log operation user", "ai"),
+        # conflicts
+        ("conflict", "error"),
+    ]
+    lines = [
+        "# Polaris colors for jj.",
+        "# Generated from palette.json - do not edit by hand.",
+        "# Installer wraps this in a marked block inside ~/.config/jj/config.toml.",
+        "",
+        "[colors]",
+    ]
+    for key, color in entries:
+        lines.append(f'"{key}" = "{C[color]}"')
+    write("jj/polaris-colors.toml", "\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":
