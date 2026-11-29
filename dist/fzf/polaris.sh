@@ -1,0 +1,7 @@
+--color=fg:#e6e6ee,bg:#1b1f27,hl:#ba8bff
+--color=fg+:#e6e6ee,bg+:#2a2f3a,hl+:#ba8bff
+--color=info:#a8adb8,prompt:#8ab4f8,pointer:#ba8bff
+--color=marker:#64c864,spinner:#6ed2ff,header:#8cb4ff
+--color=border:#64646e,label:#a8adb8
+--color=query:#e6e6ee,disabled:#787878,preview-fg:#a8adb8,preview-bg:#232832
+--color=selected-fg:#e6e6ee,selected-bg:#3c3c50

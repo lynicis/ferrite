@@ -1,0 +1,26 @@
+# Polaris for jcode.
+# Generated from palette.json - do not edit by hand.
+
+[display.colors]
+user = "#8ab4f8"
+ai = "#81c784"
+tool = "#787878"
+file_link = "#b4c8ff"
+dim = "#505050"
+accent = "#ba8bff"
+system = "#ffaadc"
+queued = "#ffc107"
+asap = "#6ed2ff"
+pending = "#787878"
+user_text = "#e6e6ee"
+user_bg = "#232832"
+ai_text = "#e6e6ee"
+header_icon = "#78d2e6"
+header_name = "#bed2eb"
+header_session = "#e6e6ee"
+success = "#64c864"
+warning = "#ffc864"
+error = "#ff6464"
+info = "#8cb4ff"
+border = "#64646e"
+selection_bg = "#3c3c50"

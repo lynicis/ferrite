@@ -1,0 +1,74 @@
+# Polaris for Starship.
+# Generated from palette.json - do not edit by hand.
+# Drop-in replacement for ~/.config/starship.toml (or merge the [palettes] block).
+
+add_newline = false
+palette = "polaris"
+command_timeout = 1000
+
+format = """
+$username\
+$directory\
+$direnv\
+$python\
+$git_branch\
+$git_status\
+$git_state\
+$character"""
+
+[palettes.polaris]
+user = "#8ab4f8"
+directory = "#81c784"
+branch = "#6ed2ff"
+staged = "#64c864"
+modified = "#ffc107"
+untracked = "#ba8bff"
+clean = "#64c864"
+behind = "#a8adb8"
+error = "#ff6464"
+python = "#ffc864"
+state = "#8cb4ff"
+label = "#a8adb8"
+
+[username]
+show_always = true
+style_user = "user"
+style_root = "bold error"
+format = "[$user]($style) "
+
+[directory]
+style = "directory"
+format = "in [$path]($style) "
+truncation_length = 3
+truncate_to_repo = false
+
+[python]
+style = "python"
+format = "(with [$virtualenv]($style) )"
+
+[git_branch]
+style = "branch"
+format = "on [$branch]($style) "
+
+[git_status]
+style = ""
+format = "$all_status$ahead_behind"
+staged = "[●](staged) "
+modified = "[●](modified) "
+untracked = "[●](untracked) "
+renamed = "[●](staged) "
+deleted = "[●](modified) "
+conflicted = "[●](bold error) "
+ahead = "[⇡${count}](behind) "
+behind = "[⇣${count}](behind) "
+
+[git_state]
+style = "state"
+format = "performing a [$state( $progress_current/$progress_total)]($style) "
+
+[character]
+success_symbol = "[λ](branch) "
+error_symbol = "[λ](bold error) "
+
+[direnv]
+disabled = false
