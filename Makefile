@@ -1,4 +1,4 @@
-.PHONY: all preview install clean release vsix
+.PHONY: all preview install clean release vsix publish
 
 all:
 	@python3 scripts/generate.py
@@ -16,6 +16,10 @@ release: all
 # Package the VS Code extension for sharing.
 vsix: all
 	@cd dist/vscode/$(shell python3 -c "import json;print(json.load(open('palette.json'))['name'])")-theme && npx --yes @vscode/vsce package
+
+# Build the VSIX and push it to the registries whose tokens are set.
+publish: vsix
+	@bash scripts/publish.sh
 
 clean:
 	@rm -rf dist

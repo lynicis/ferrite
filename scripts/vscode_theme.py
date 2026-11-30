@@ -12,7 +12,13 @@ derived by the same rules the terminal themes use.
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ASSETS = ROOT / "assets"
+REPO_URL = "https://github.com/lynicis/ferrite"
+RAW_URL = "https://raw.githubusercontent.com/lynicis/ferrite/main"
 
 
 def _theme_name(name: str) -> str:
@@ -322,26 +328,49 @@ def write_extension(
     slug: str,
     dark: dict,
     light: dict,
-    version: str = "0.1.0",
+    version: str | None = None,
 ) -> None:
     """Write a loadable VS Code extension: themes plus manifest."""
     theme_name = _theme_name(name)
     ext = out / f"{slug}-theme"
     (ext / "themes").mkdir(parents=True, exist_ok=True)
+    if version is None:
+        version = (ROOT / "VERSION").read_text().strip()
 
     (ext / "themes" / f"{slug}-color-theme.json").write_text(json.dumps(dark, indent=2) + "\n")
     (ext / "themes" / f"{slug}-light-color-theme.json").write_text(json.dumps(light, indent=2) + "\n")
 
     manifest = {
         "name": f"{slug}-theme",
-        "displayName": f"{theme_name} Theme",
-        "description": "A neutral grey-on-black theme with color reserved for meaning.",
+        "displayName": theme_name,
+        "description": "A neutral grey-on-black theme with color reserved for meaning. Dark and light variants.",
         "version": version,
         "publisher": "lynicis",
         "license": "MIT",
+        "icon": "icon.png",
+        "galleryBanner": {
+            "color": dark["colors"]["editor.background"],
+            "theme": "dark",
+        },
+        "repository": {
+            "type": "git",
+            "url": f"{REPO_URL}.git",
+        },
+        "bugs": {"url": f"{REPO_URL}/issues"},
+        "homepage": f"{REPO_URL}#readme",
         "engines": {"vscode": "^1.70.0"},
         "categories": ["Themes"],
-        "keywords": ["theme", "dark", "light", "neutral", "grey", "minimal"],
+        "keywords": [
+            "theme",
+            "color-theme",
+            "dark",
+            "light",
+            "neutral",
+            "grey",
+            "minimal",
+            "monochrome",
+            "ferrite",
+        ],
         "contributes": {
             "themes": [
                 {
@@ -358,31 +387,100 @@ def write_extension(
         },
     }
     (ext / "package.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    (ext / ".vscodeignore").write_text("*.vsix\n.vscodeignore\n")
+
+    # Marketplace listings need a 128x128 PNG icon and a license file inside the
+    # package. Both live in assets/ as sources so `make` can rebuild dist/.
+    icon = ASSETS / "icon.png"
+    if not icon.exists():
+        raise FileNotFoundError(f"missing extension icon: {icon}")
+    shutil.copy2(icon, ext / "icon.png")
+    shutil.copy2(ROOT / "LICENSE", ext / "LICENSE")
+
+    # Screenshots are optional source assets. Copy the ones that exist and only
+    # reference them in the README, so a fresh checkout without screenshots still
+    # produces a valid package.
+    screenshots = sorted((ASSETS / "screenshots").glob("*.png"))
+    if screenshots:
+        (ext / "images").mkdir(exist_ok=True)
+        for shot in screenshots:
+            shutil.copy2(shot, ext / "images" / shot.name)
+    shot_block = ""
+    for shot in screenshots:
+        label = shot.stem.removeprefix(f"{slug}-").replace("-", " ")
+        url = f"{RAW_URL}/assets/screenshots/{shot.name}"
+        shot_block += f"\n![{theme_name} {label}]({url})\n"
+
+    colors = dark["colors"]
+    light_colors = light["colors"]
+    palette_rows = [
+        ("Canvas", "editor.background"),
+        ("Surface", "editorWidget.background"),
+        ("Ink", "editor.foreground"),
+        ("Accent", "editorCursor.foreground"),
+        ("Git modified", "gitDecoration.modifiedResourceForeground"),
+        ("Error", "editorError.foreground"),
+    ]
+    table = "\n".join(
+        f"| {label} | `{colors[key]}` | `{light_colors[key]}` |"
+        for label, key in palette_rows
+        if key in colors and key in light_colors
+    )
 
     (ext / "README.md").write_text(
-        f"""# {theme_name} Theme
+        f"""# {theme_name}
 
-A neutral grey-on-black theme for VS Code and VSCodium. Color is not decorative:
-it appears for git state, diagnostics, the agent, and almost nothing else.
+<img src="{RAW_URL}/assets/icon.png" width="96" alt="{theme_name} icon">
 
+A neutral grey-on-black theme for VS Code and VSCodium. Color is not
+decorative: it appears for git state, diagnostics, the agent, and almost nothing
+else. Everything you read is ink; everything you act on is a signal.
+{shot_block}
 Two variants ship in one extension:
 
-- **{theme_name}**: black canvas (`#000000`), flat grey ink.
-- **{theme_name} Light**: paper canvas (`#f7f7f7`), the same hues darkened to
-  clear 4.5:1.
+**{theme_name}**: black canvas (`{colors["editor.background"]}`), flat grey ink.
 
-Generated from `palette.json` in the theme repository. Do not edit the JSON here.
+**{theme_name} Light**: paper canvas (`{light_colors["editor.background"]}`),
+the same hues darkened to clear 4.5:1 contrast.
+
+## Palette
+
+| Role | {theme_name} | {theme_name} Light |
+| --- | --- | --- |
+{table}
 
 ## Install
 
-```bash
-# VSCodium
-cp -r {slug}-theme ~/.vscode-oss/extensions/{slug}-theme-{version}
+Search for **{theme_name}** in the Extensions view, or install from a terminal:
+
+```sh
 # VS Code
-cp -r {slug}-theme ~/.vscode/extensions/{slug}-theme-{version}
+code --install-extension lynicis.{slug}-theme
+
+# VSCodium, code-server, Gitpod (Open VSX)
+codium --install-extension lynicis.{slug}-theme
 ```
 
-Then pick **{theme_name}** with `Preferences: Color Theme`.
+Then run **Preferences: Color Theme** and pick **{theme_name}** or
+**{theme_name} Light**.
+
+## Design rules
+
+- The canvas is pure black in the dark variant; panels sit one step above it.
+- Chroma is rationed. Purple is the cursor and keywords, green is success and
+  functions, red is errors, amber is queued work, blue is links and types.
+- No decorative gradients, no saturated fills, no colored panel backgrounds.
+
+## Also available for
+
+Ghostty, oh-my-pi, jcode, Starship, Neovim, fzf, btop, gitui and jj. All of
+them are generated from the same `palette.json`.
+
+Source, issues and the generator: <{REPO_URL}>.
+
+## License
+
+MIT
 """
     )
     (ext / "CHANGELOG.md").write_text(

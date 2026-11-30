@@ -104,16 +104,37 @@ only once, and theme lines are replaced rather than duplicated.
 theme and a light theme in one package. It contributes two themes, **Ferrite** and
 **Ferrite Light**.
 
+Install it from the Extensions view by searching for **Ferrite**, or from a
+terminal:
+
+```bash
+# VS Code Marketplace
+code --install-extension lynicis.ferrite-theme
+
+# Open VSX (VSCodium, code-server, Gitpod)
+codium --install-extension lynicis.ferrite-theme
+```
+
 The installer copies it into every extensions directory that exists
 (`~/.vscode-oss/extensions`, `~/.vscode/extensions`) and sets
 `workbench.colorTheme` in every `settings.json` it finds, editing the file
 textually because the real format is JSON with comments.
 
-To build a `.vsix` for sharing:
+Build a `.vsix` locally with `make vsix`, or package and publish to both
+registries with:
 
 ```bash
-cd dist/vscode/ferrite-theme && npx @vscode/vsce package
+VSCE_PAT=... OVSX_PAT=... make publish
 ```
+
+`VSCE_PAT` is an Azure DevOps token with the Marketplace **Manage** scope;
+`OVSX_PAT` is an open-vsx.org access token. Either one may be omitted to publish
+to only one registry.
+
+The same tokens power `.github/workflows/publish.yml`: add them as repository
+secrets (`VSCE_PAT`, `OVSX_PAT`) and publish a GitHub release, or run the
+workflow manually. Set the repository variable `OVSX_TRUSTED_PUBLISHER=true` to
+use Open VSX trusted publishing instead of a long-lived token.
 
 ## oh-my-pi status line
 

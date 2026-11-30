@@ -1,0 +1,45 @@
+name: Publish VS Code theme
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-vscode-theme
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build the VSIX
+        run: |
+          make vsix
+          echo "VSIX=dist/vscode/ferrite-theme/ferrite-theme-$(cat VERSION).vsix" >> "$GITHUB_ENV"
+
+      - name: Publish to the VS Code Marketplace
+        if: ${{ secrets.VSCE_PAT != '' }}
+        run: npx --yes @vscode/vsce publish --packagePath "$VSIX" --pat "$VSCE_PAT" --skip-duplicate
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+
+      - name: Publish to Open VSX
+        if: ${{ secrets.OVSX_PAT != '' }}
+        run: npx --yes ovsx publish "$VSIX" --pat "$OVSX_PAT" --skip-duplicate
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+
+      - name: Publish to Open VSX with a trusted publisher
+        if: ${{ secrets.OVSX_PAT == '' && vars.OVSX_TRUSTED_PUBLISHER == 'true' }}
+        run: npx --yes ovsx publish "$VSIX" --skip-duplicate --trusted-publishing

@@ -1,10 +1,23 @@
 {
   "name": "ferrite-theme",
-  "displayName": "Ferrite Theme",
-  "description": "A neutral grey-on-black theme with color reserved for meaning.",
+  "displayName": "Ferrite",
+  "description": "A neutral grey-on-black theme with color reserved for meaning. Dark and light variants.",
   "version": "0.1.0",
   "publisher": "lynicis",
   "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#000000",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lynicis/ferrite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lynicis/ferrite/issues"
+  },
+  "homepage": "https://github.com/lynicis/ferrite#readme",
   "engines": {
     "vscode": "^1.70.0"
   },
@@ -13,11 +26,14 @@
   ],
   "keywords": [
     "theme",
+    "color-theme",
     "dark",
     "light",
     "neutral",
     "grey",
-    "minimal"
+    "minimal",
+    "monochrome",
+    "ferrite"
   ],
   "contributes": {
     "themes": [

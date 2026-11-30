@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" fill="#000000"/>
+  <rect x="0.5" y="0.5" width="127" height="127" fill="none" stroke="#2b2b2b"/>
+  <text x="64" y="84" text-anchor="middle"
+        font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
+        font-size="58" font-weight="500" letter-spacing="-3"
+        fill="#dcdcdc">Fe</text>
+  <circle cx="93" cy="90" r="4.5" fill="#ba8bff"/>
+  <text x="103" y="36" text-anchor="end" font-family="Menlo, monospace"
+        font-size="11" fill="#8c8c8c">26</text>
+</svg>
