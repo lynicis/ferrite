@@ -14,6 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import vscode_theme  # noqa: E402  (local module, path set above)
+import zed_theme  # noqa: E402  (local module, path set above)
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
@@ -673,6 +674,17 @@ def vscode_extension() -> None:
     print(f"  wrote dist/vscode/{SLUG}-theme/")
 
 
+# ---------------------------------------------------------------- zed
+def zed() -> None:
+    """The Zed theme family: dark and light variants in one JSON document."""
+    light_colors, light_ansi = light_palette()
+    display = f"{NAME[0].upper()}{NAME[1:]}"
+    dark = zed_theme.build(PALETTE["colors"], PALETTE["ansi"], display, light=False)
+    light = zed_theme.build(light_colors, light_ansi, f"{display} Light", light=True)
+    zed_theme.write_family(DIST / "zed", NAME, dark, light)
+    print(f"  wrote dist/zed/{SLUG}.json")
+
+
 def main() -> None:
     print(f"Generating {NAME} themes from palette.json")
     ghostty()
@@ -688,6 +700,7 @@ def main() -> None:
     gitui()
     jj()
     vscode_extension()
+    zed()
     print("Done.")
 
 

@@ -242,7 +242,7 @@ text = open(path).read()
 if re.search(r'"workbench\.colorTheme"\s*:', text):
     text = re.sub(r'("workbench\.colorTheme"\s*:\s*)"[^"]*"', rf'\1"{title}"', text, count=1)
 else:
-    stripped = text.rstrip().rstrip("}")
+    stripped = text.rstrip().rstrip("}").rstrip()
     sep = "" if stripped.endswith("{") else ","
     text = stripped + f'{sep}\n  "workbench.colorTheme": "{title}"\n}}\n'
 open(path, "w").write(text)
@@ -250,6 +250,39 @@ PY
     say "set workbench.colorTheme = \"$TITLE\" in $settings"
   done
   say "VSCodium: choose '$TITLE' in Preferences: Color Theme"
+}
+
+install_zed() {
+  # Zed keeps its config under ~/.config/zed on macOS as well as Linux.
+  local dir="${XDG_CONFIG_HOME:-$HOME/.config}/zed"
+  mkdir -p "$dir/themes"
+  cp "$DIST/zed/$THEME.json" "$dir/themes/$THEME.json"
+  say "installed $dir/themes/$THEME.json"
+
+  # Zed settings are JSONC. Edit textually, like the VS Code installer, so
+  # comments and unrelated keys survive. A theme can be a string or a
+  # light/dark object; either form is replaced with the family name.
+  local settings="$dir/settings.json"
+  if [[ -e "$settings" ]]; then
+    backup "$settings"
+    python3 - "$settings" "$TITLE" <<'PY'
+import re, sys
+path, title = sys.argv[1], sys.argv[2]
+text = open(path).read()
+pattern = re.compile(r'("theme"\s*:\s*)(?:"[^"]*"|\{[^{}]*\})')
+if pattern.search(text):
+    text = pattern.sub(rf'\1"{title}"', text, count=1)
+else:
+    stripped = text.rstrip().rstrip("}").rstrip()
+    sep = "" if stripped.endswith("{") else ","
+    text = stripped + f'{sep}\n  "theme": "{title}"\n}}\n'
+open(path, "w").write(text)
+PY
+    say "set theme = \"$TITLE\" in $settings"
+  else
+    say "no $settings yet; set \"theme\": \"$TITLE\" after first launch"
+  fi
+  say "Zed: reload the window, then choose '$TITLE' in the theme picker"
 }
 
 targets="${*:-all}"
@@ -265,10 +298,11 @@ for target in $targets; do
     gitui) install_gitui ;;
     jj) install_jj ;;
     vscode) install_vscode ;;
+    zed) install_zed ;;
     all)
       install_ghostty; install_omp; install_jcode; install_starship
       install_nvim; install_fzf; install_btop; install_gitui; install_jj
-      install_vscode ;;
+      install_vscode; install_zed ;;
     *) echo "unknown target: $target" >&2; exit 2 ;;
   esac
 done

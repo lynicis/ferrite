@@ -53,7 +53,7 @@ artifact from it. Change one hex value, run `make`, and the whole toolchain move
 together.
 
 ```
-palette.json -> scripts/generate.py -> dist/{ghostty,omp,jcode,starship,nvim,fzf,btop,gitui,jj,vscode}
+palette.json -> scripts/generate.py -> dist/{ghostty,omp,jcode,starship,nvim,fzf,btop,gitui,jj,vscode,zed}
 ```
 
 ## Install
@@ -78,6 +78,7 @@ Install one tool at a time if you prefer:
 ./scripts/install.sh gitui
 ./scripts/install.sh jj
 ./scripts/install.sh vscode
+./scripts/install.sh zed
 ```
 
 Every file the installer overwrites is backed up beside itself as
@@ -97,6 +98,7 @@ only once, and theme lines are replaced rather than duplicated.
 | gitui | `~/.config/gitui/theme.ron` | loaded at startup |
 | jj | `[colors]` block in `~/.config/jj/config.toml` | next `jj` command |
 | VS Code / VSCodium | `~/.vscode-oss/extensions/ferrite-theme-0.1.0` | `workbench.colorTheme` set to `Ferrite` |
+| Zed | `~/.config/zed/themes/ferrite.json` | `"theme": "Ferrite"` in `~/.config/zed/settings.json` |
 
 ## VS Code / VSCodium
 
@@ -135,6 +137,33 @@ The same tokens power `.github/workflows/publish.yml`: add them as repository
 secrets (`VSCE_PAT`, `OVSX_PAT`) and publish a GitHub release, or run the
 workflow manually. Set the repository variable `OVSX_TRUSTED_PUBLISHER=true` to
 use Open VSX trusted publishing instead of a long-lived token.
+
+## Zed
+
+`dist/zed/ferrite.json` is one Zed theme family containing both variants, so
+the picker shows **Ferrite** and **Ferrite Light**. Zed reads config from
+`~/.config/zed` on macOS as well as Linux, and its settings file is JSONC, so
+the installer edits the `theme` key textually and leaves comments alone.
+
+Install the file and point Zed at it:
+
+```bash
+./scripts/install.sh zed
+```
+
+If Zed has not been launched yet, set it by hand after the first run:
+
+```json
+{
+  "theme": "Ferrite"
+}
+```
+
+The dark variant keeps the black canvas and greys from the terminal themes,
+with Zed's panels, tabs and status bar left transparent to match jcode's
+fill-less TUI. Syntax colors follow the same roles as the nvim and VS Code
+targets: purple keywords, green functions and strings, cyan types and numbers,
+pink operators, and neutral punctuation.
 
 ## oh-my-pi status line
 
