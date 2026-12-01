@@ -111,6 +111,8 @@ PY
 
 install_jcode() {
   local cfg="${JCODE_CONFIG:-$HOME/.jcode/config.toml}"
+  mkdir -p "$(dirname "$cfg")"
+  touch "$cfg"
   backup "$cfg"
   python3 - "$cfg" "$DIST/jcode/$THEME.toml" <<'PY'
 import re, sys
