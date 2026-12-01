@@ -256,7 +256,7 @@ install_zed() {
   # Zed keeps its config under ~/.config/zed on macOS as well as Linux.
   local dir="${XDG_CONFIG_HOME:-$HOME/.config}/zed"
   mkdir -p "$dir/themes"
-  cp "$DIST/zed/$THEME.json" "$dir/themes/$THEME.json"
+  cp "$DIST/zed/$THEME-theme/themes/$THEME.json" "$dir/themes/$THEME.json"
   say "installed $dir/themes/$THEME.json"
 
   # Zed settings are JSONC. Edit textually, like the VS Code installer, so

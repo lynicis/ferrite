@@ -676,13 +676,13 @@ def vscode_extension() -> None:
 
 # ---------------------------------------------------------------- zed
 def zed() -> None:
-    """The Zed theme family: dark and light variants in one JSON document."""
+    """The Zed theme extension: family JSON, manifest, license, README."""
     light_colors, light_ansi = light_palette()
     display = f"{NAME[0].upper()}{NAME[1:]}"
     dark = zed_theme.build(PALETTE["colors"], PALETTE["ansi"], display, light=False)
     light = zed_theme.build(light_colors, light_ansi, f"{display} Light", light=True)
-    zed_theme.write_family(DIST / "zed", NAME, dark, light)
-    print(f"  wrote dist/zed/{SLUG}.json")
+    zed_theme.write_extension(DIST / "zed", NAME, SLUG, dark, light)
+    print(f"  wrote dist/zed/{SLUG}-theme/")
 
 
 def main() -> None:

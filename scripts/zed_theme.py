@@ -14,10 +14,14 @@ map is a long contract, and keeping it separate keeps the generator readable.
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = "https://zed.dev/schema/themes/v0.2.0.json"
+REPO_URL = "https://github.com/lynicis/ferrite"
+RAW_URL = "https://raw.githubusercontent.com/lynicis/ferrite/main"
+AUTHOR = "Emre Sırmalı <lynicis@protonmail.com>"
 
 
 def _theme_name(name: str) -> str:
@@ -286,13 +290,114 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
     }
 
 
-def write_family(out: Path, name: str, dark: dict, light: dict) -> None:
+def write_extension(
+    out: Path,
+    name: str,
+    slug: str,
+    dark: dict,
+    light: dict,
+    version: str | None = None,
+) -> None:
+    """Write a loadable Zed extension: theme family, manifest, license, README.
+
+    A Zed theme extension is a directory with an `extension.toml` and a
+    `themes/` folder. The family JSON keeps both variants in one document, so
+    the picker shows e.g. "Ferrite" and "Ferrite Light". The extension ID must
+    end in `-theme` and a license must sit at the extension root for the
+    zed-industries/extensions registry to accept it.
+    """
     display = _theme_name(name)
+    ext = out / f"{slug}-theme"
+    (ext / "themes").mkdir(parents=True, exist_ok=True)
+    if version is None:
+        version = (ROOT / "VERSION").read_text().strip()
+
     family = {
         "$schema": SCHEMA,
         "name": display,
         "author": "lynicis",
         "themes": [dark, light],
     }
-    out.mkdir(parents=True, exist_ok=True)
-    (out / f"{name.lower()}.json").write_text(json.dumps(family, indent=2) + "\n")
+    (ext / "themes" / f"{slug}.json").write_text(json.dumps(family, indent=2) + "\n")
+
+    manifest = [
+        f'id = "{slug}-theme"',
+        f'name = "{display}"',
+        f'version = "{version}"',
+        "schema_version = 1",
+        f'authors = ["{AUTHOR}"]',
+        'description = "A neutral grey-on-black theme with color reserved for '
+        'meaning. Dark and light variants."',
+        f'repository = "{REPO_URL}"',
+    ]
+    (ext / "extension.toml").write_text("\n".join(manifest) + "\n")
+
+    shutil.copy2(ROOT / "LICENSE", ext / "LICENSE")
+
+    screenshots = sorted((ROOT / "assets" / "screenshots").glob("*.png"))
+    shot_block = "".join(
+        f"\n![{display} {shot.stem.removeprefix(f'{slug}-').replace('-', ' ')}]"
+        f"({RAW_URL}/assets/screenshots/{shot.name})\n"
+        for shot in screenshots
+    )
+    dark_bg = dark["style"]["editor.background"]
+    light_bg = light["style"]["editor.background"]
+    (ext / "README.md").write_text(
+        f"""# {display}
+
+<img src="{RAW_URL}/assets/icon.png" width="96" alt="{display} icon">
+
+A neutral grey-on-black theme family for Zed. Color is not decorative: it
+appears for git state, diagnostics, the agent, and almost nothing else.
+{shot_block}
+Two variants ship in one theme family:
+
+**{display}**: black canvas (`{dark_bg}`), flat grey ink, fills left transparent
+to match a fill-less terminal.
+
+**{display} Light**: paper canvas (`{light_bg}`), the same hues darkened to stay
+legible on white.
+
+## Install
+
+The theme is available in Zed's extension registry. Open the Extensions view
+(`cmd-shift-x` / `ctrl-shift-x`), search for **{display}**, and install it.
+Then open the theme picker and choose **{display}** or **{display} Light**.
+
+To install the file by hand instead, copy `themes/{slug}.json` into
+`~/.config/zed/themes/` and set `"theme": "{display}"` in your Zed settings.
+
+## Palette
+
+| Role | Hex | Used for |
+| --- | --- | --- |
+| canvas | `#000000` | editor and panel background |
+| surface | `#121212` | raised panels, status bar |
+| overlay | `#2e2e2e` | selection |
+| text | `#dcdcdc` | primary ink |
+| text_muted | `#afafaf` | labels, paths |
+| text_dim | `#8c8c8c` | comments, tool output |
+| accent | `#ba8bff` | keywords, cursor |
+| user | `#8ab4f8` | user accent |
+| ai | `#81c784` | functions, strings |
+| info | `#8cb4ff` | types, namespace |
+| queued | `#ffc107` | constants, modified |
+| success | `#64c864` | additions, clean git |
+| error | `#ff5050` | errors, deletions |
+
+## Design rules
+
+- The canvas is pure black in the dark variant; raised panels sit one step above.
+- Chroma is rationed. Purple is the cursor and keywords, green is success and
+  functions, cyan is types and numbers, pink is operators, and almost everything
+  else is a flat grey ramp with equal RGB channels and no color cast.
+- Syntax roles map to the same palette as the Ferrite themes for Neovim and
+  VS Code, so every editor in the toolchain reads the same way.
+
+## Generated
+
+This theme is generated from a single `palette.json` by
+[{REPO_URL.removeprefix("https://")}]({REPO_URL}). Do not edit
+`themes/{slug}.json` by hand; change the palette and regenerate.
+""",
+    )
