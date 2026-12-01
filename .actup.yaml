@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/lynicis/actup/main/schema.json
+
+pins: {}
+
+actions:
+  actions/checkout: v7
+  actions/setup-node: v7
