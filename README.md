@@ -140,12 +140,15 @@ use Open VSX trusted publishing instead of a long-lived token.
 
 ## Zed
 
-`dist/zed/ferrite.json` is one Zed theme family containing both variants, so
-the picker shows **Ferrite** and **Ferrite Light**. Zed reads config from
-`~/.config/zed` on macOS as well as Linux, and its settings file is JSONC, so
-the installer edits the `theme` key textually and leaves comments alone.
+`dist/zed/ferrite-theme/` is a complete Zed theme extension: an
+`extension.toml` manifest, `themes/ferrite.json` holding both variants, a
+`LICENSE` and a README. The family sits in one JSON document, so the picker
+shows **Ferrite** and **Ferrite Light**. Zed reads config from `~/.config/zed`
+on macOS as well as Linux, and its settings file is JSONC, so the installer
+edits the `theme` key textually and leaves comments alone.
 
-Install the file and point Zed at it:
+Install it from the Extensions view by searching for **Ferrite**, or copy the
+theme file and point Zed at it:
 
 ```bash
 ./scripts/install.sh zed
