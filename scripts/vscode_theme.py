@@ -329,8 +329,11 @@ def write_extension(
     dark: dict,
     light: dict,
     version: str | None = None,
+    *,
+    font_families: list[str],
 ) -> None:
     """Write a loadable VS Code extension: themes plus manifest."""
+    font_stack = ", ".join(map(json.dumps, font_families))
     theme_name = _theme_name(name)
     ext = out / f"{slug}-theme"
     (ext / "themes").mkdir(parents=True, exist_ok=True)
@@ -372,6 +375,9 @@ def write_extension(
             "ferrite",
         ],
         "contributes": {
+            "configurationDefaults": {
+                "editor.fontFamily": f"{font_stack}, monospace",
+            },
             "themes": [
                 {
                     "label": f"{theme_name}",
@@ -464,6 +470,10 @@ codium --install-extension lynicis.{slug}-theme
 Then run **Preferences: Color Theme** and pick **{theme_name}** or
 **{theme_name} Light**.
 
+While enabled, the extension prefers {", then ".join(f"`{font}`" for font in font_families)}
+if installed, even when another color theme is selected. An explicit
+`editor.fontFamily` overrides this default.
+
 ## Design rules
 
 - The canvas is pure black in the dark variant; panels sit one step above it.
@@ -484,5 +494,9 @@ MIT
 """
     )
     (ext / "CHANGELOG.md").write_text(
-        f"# Changelog\n\n## {version}\n\n- Initial release: dark and light variants.\n"
+        "# Changelog\n\n"
+        "## 0.1.1\n\n"
+        "- Default to OpenMono Nerd, with Hack Nerd Font Mono as a fallback.\n\n"
+        "## 0.1.0\n\n"
+        "- Initial release: dark and light variants.\n"
     )

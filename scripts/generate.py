@@ -670,7 +670,9 @@ def vscode_extension() -> None:
     display = f"{NAME[0].upper()}{NAME[1:]}"
     dark = vscode_theme.build(PALETTE["colors"], PALETTE["ansi"], display, light=False)
     light = vscode_theme.build(light_colors, light_ansi, f"{display} Light", light=True)
-    vscode_theme.write_extension(DIST / "vscode", NAME, SLUG, dark, light)
+    vscode_theme.write_extension(
+        DIST / "vscode", NAME, SLUG, dark, light, font_families=PALETTE["font_families"]
+    )
     print(f"  wrote dist/vscode/{SLUG}-theme/")
 
 

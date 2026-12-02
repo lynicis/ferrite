@@ -29,17 +29,12 @@ jobs:
           echo "VSIX=dist/vscode/ferrite-theme/ferrite-theme-$(cat VERSION).vsix" >> "$GITHUB_ENV"
 
       - name: Publish to the VS Code Marketplace
-        if: ${{ secrets.VSCE_PAT != '' }}
-        run: npx --yes @vscode/vsce publish --packagePath "$VSIX" --pat "$VSCE_PAT" --skip-duplicate
+        run: |
+          if [[ -n "$VSCE_PAT" ]]; then
+            npx --yes @vscode/vsce publish --packagePath "$VSIX" --pat "$VSCE_PAT" --skip-duplicate
+          fi
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
 
-      - name: Publish to Open VSX
-        if: ${{ secrets.OVSX_PAT != '' }}
-        run: npx --yes ovsx publish "$VSIX" --pat "$OVSX_PAT" --skip-duplicate
-        env:
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
-
       - name: Publish to Open VSX with a trusted publisher
-        if: ${{ secrets.OVSX_PAT == '' && vars.OVSX_TRUSTED_PUBLISHER == 'true' }}
         run: npx --yes ovsx publish "$VSIX" --skip-duplicate --trusted-publishing

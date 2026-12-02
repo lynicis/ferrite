@@ -46,12 +46,26 @@ otherwise it writes the file for whenever you install that tool.
 | btop | `~/.config/btop/themes/ferrite.theme` | `color_theme = "ferrite"` in `btop.conf` |
 | gitui | `~/.config/gitui/theme.ron` | loaded at startup |
 | jj | `[colors]` block in `~/.config/jj/config.toml` | next `jj` command |
-| VS Code / VSCodium | `~/.vscode-oss/extensions/ferrite-theme-0.1.0` | `workbench.colorTheme` set to `Ferrite` |
+| VS Code / VSCodium | `~/.vscode-oss/extensions/ferrite-theme-<version>` | `workbench.colorTheme` set to `Ferrite` |
 | Zed | `~/.config/zed/themes/ferrite.json` | `"theme": "Ferrite"` in `~/.config/zed/settings.json` |
 
 The editor targets only touch extension directories that already exist, so a
 machine with neither VS Code nor VSCodium gets no editor files. Use the
 extension route above instead.
+
+## Fonts
+
+Ferrite prefers **OpenMono Nerd**, then **Hack Nerd Font Mono**. Install either
+font separately. OpenMono Nerd has regular, italic, bold, and bold italic
+faces; the editor and terminal select them from the same family.
+
+- **Ghostty:** The installer sets the font stack only if there is no existing
+  `font-family` setting or included config file.
+- **VS Code / VSCodium:** The extension supplies an editor default, which also
+  applies with other color themes while the extension is enabled. An explicit
+  `editor.fontFamily` still wins.
+- **Zed:** The color theme cannot set fonts. Set `buffer_font_family` in
+  `settings.json` to the installed family you prefer.
 
 ## Backups and re-running
 
@@ -111,7 +125,9 @@ VSCE_PAT=... OVSX_PAT=... make publish
 
 `VSCE_PAT` is an Azure DevOps token with the Marketplace **Manage** scope;
 `OVSX_PAT` is an open-vsx.org access token. Either may be omitted to publish to
-one registry only. The same tokens drive `.github/workflows/publish.yml`: add
-them as repository secrets and publish a GitHub release, or run the workflow
-manually. Set the repository variable `OVSX_TRUSTED_PUBLISHER=true` to use Open
-VSX trusted publishing instead of a long-lived token.
+one registry only when publishing locally.
+
+Publishing a GitHub release also runs `.github/workflows/publish.yml`.
+The workflow uses the repository’s configured Open VSX trusted publisher,
+so it does not need an `OVSX_PAT` secret. It publishes to the VS Code
+Marketplace only if the `VSCE_PAT` repository secret is set.

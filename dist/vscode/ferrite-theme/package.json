@@ -2,7 +2,7 @@
   "name": "ferrite-theme",
   "displayName": "Ferrite",
   "description": "A neutral grey-on-black theme with color reserved for meaning. Dark and light variants.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "lynicis",
   "license": "MIT",
   "icon": "icon.png",
@@ -36,6 +36,9 @@
     "ferrite"
   ],
   "contributes": {
+    "configurationDefaults": {
+      "editor.fontFamily": "\"OpenMono Nerd\", \"Hack Nerd Font Mono\", monospace"
+    },
     "themes": [
       {
         "label": "Ferrite",

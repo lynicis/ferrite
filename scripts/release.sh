@@ -13,5 +13,5 @@ mkdir -p .release
 OUT="$ROOT/.release/$THEME-$VERSION.zip"
 
 rm -f "$OUT"
-( cd dist && zip -qr "$OUT" . )
+( cd dist && zip -qr "$OUT" . -x '*.vsix' )
 echo "built $OUT"

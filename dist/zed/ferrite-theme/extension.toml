@@ -1,6 +1,6 @@
 id = "ferrite-theme"
 name = "Ferrite"
-version = "0.1.0"
+version = "0.1.1"
 schema_version = 1
 authors = ["Emre Sırmalı <lynicis@protonmail.com>"]
 description = "A neutral grey-on-black theme with color reserved for meaning. Dark and light variants."

@@ -2,6 +2,7 @@
   "$comment": "Ferrite: single source of truth. Every tool theme in dist/ is generated from this file by scripts/generate.py. Neutrals are sampled from a live jcode session (natural grey, no color cast) and the canvas is black. Edit here, then run `make`.",
   "name": "ferrite",
   "appearance": "dark",
+  "font_families": ["OpenMono Nerd", "Hack Nerd Font Mono"],
   "colors": {
     "canvas": "#000000",
     "surface": "#121212",

@@ -51,8 +51,10 @@ install_ghostty() {
   # already exists there so we never theme a file Ghostty ignores.
   local cfg="$dir/config"
   local mac_cfg="$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
-  if [[ "$(uname -s)" == "Darwin" && -e "$mac_cfg" ]]; then
-    cfg="$mac_cfg"
+  local font_configs=("$dir/config" "$dir/config.ghostty")
+  if [[ "$(uname -s)" == "Darwin" ]]; then
+    font_configs+=("$mac_cfg" "${mac_cfg%.ghostty}")
+    [[ ! -e "$mac_cfg" ]] || cfg="$mac_cfg"
   fi
   say "editing $cfg"
   backup "$cfg"
@@ -71,6 +73,15 @@ PY
     say "replaced '$old' with 'theme = $THEME' in $cfg"
   else
     ensure_block "$cfg" "theme = $THEME" "theme = $THEME"
+  fi
+  # Included files can already define a font, so leave those configs alone.
+  if ! grep -qsE '^[[:space:]]*(font-family|config-file)[[:space:]]*=' "${font_configs[@]}"; then
+    printf '\n' >> "$cfg"
+    python3 - "$ROOT/palette.json" >> "$cfg" <<'PY'
+import json, sys
+for family in json.load(open(sys.argv[1]))["font_families"]:
+    print(f"font-family = {family}")
+PY
   fi
   say "Ghostty: reload with cmd+shift+, or restart terminal"
 }

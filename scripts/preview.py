@@ -12,6 +12,7 @@ C = PALETTE["colors"]
 A = PALETTE["ansi"]
 NAME = PALETTE["name"]
 TITLE = NAME[0].upper() + NAME[1:]
+MONO = ", ".join(map(json.dumps, PALETTE["font_families"])) + ", ui-monospace, monospace"
 
 ORDER = [
     "canvas", "surface", "surface_alt", "overlay", "border", "border_muted",
@@ -44,7 +45,7 @@ html = f"""<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{TITLE} palette</title>
 <style>
-  :root {{ color-scheme: dark; }}
+  :root {{ color-scheme: dark; --mono: {MONO}; }}
   body {{
     margin: 0; padding: 48px; background: {C['canvas']}; color: {C['text']};
     font: 15px/1.6 ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -57,10 +58,11 @@ html = f"""<!doctype html>
   .sw {{ margin: 0; background: {C['surface']}; border: 1px solid {C['border_muted']}; border-radius: 10px; overflow: hidden; }}
   .sw div {{ height: 64px; }}
   .sw figcaption {{ display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; font-size: 12px; }}
-  .sw code {{ color: {C['text_dim']}; font: 11px ui-monospace, monospace; }}
+  code {{ font-family: var(--mono); }}
+  .sw code {{ color: {C['text_dim']}; font-size: 11px; }}
   .strip {{ display: flex; border-radius: 10px; overflow: hidden; border: 1px solid {C['border_muted']}; }}
   .strip div {{ flex: 1; height: 56px; }}
-  .demo {{ background: {C['surface']}; border: 1px solid {C['border_muted']}; border-radius: 12px; padding: 18px 20px; font-family: ui-monospace, monospace; font-size: 13px; }}
+  .demo {{ background: {C['surface']}; border: 1px solid {C['border_muted']}; border-radius: 12px; padding: 18px 20px; font-family: var(--mono); font-size: 13px; }}
   .demo .k {{ color: {C['accent']}; }} .demo .f {{ color: {C['ai']}; }}
   .demo .s {{ color: {C['queued']}; }} .demo .c {{ color: {C['text_dim']}; }}
   .demo .n {{ color: {C['asap']}; }} .demo .t {{ color: {C['info']}; }}

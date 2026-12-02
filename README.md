@@ -5,7 +5,7 @@
 A neutral grey-on-black theme for VS Code, Zed, and the terminal tools you code
 in. One palette, generated into all of them.
 
-**Status:** v0.1.0, actively maintained. The palette still moves as the tools it
+**Status:** v0.1.1, actively maintained. The palette still moves as the tools it
 mirrors change. MIT licensed.
 
 ## Install the editor theme
@@ -93,6 +93,15 @@ Change one hex value, run `make`, and the whole toolchain moves together. Renami
 the palette is a one-line change: set `name` in `palette.json` and every file,
 config key and `colorscheme` name follows. How to edit it, add a tool, or
 reconfigure the oh-my-pi status line is in [docs/editing.md](docs/editing.md).
+
+## Font credits
+
+- [OpenMono Nerd](https://openmono.com/) — Ferrite’s preferred monospace font,
+  made by [Anomaly](https://anoma.ly/) for OpenCode and based on
+  [Iosevka](https://github.com/be5invis/Iosevka), with Nerd Fonts icons.
+- [Hack Nerd Font Mono](https://github.com/ryanoasis/nerd-fonts/tree/master/patched-fonts/Hack)
+  — Ferrite’s fallback, based on [Hack by Source Foundry](https://github.com/source-foundry/Hack)
+  and patched by the [Nerd Fonts project](https://github.com/ryanoasis/nerd-fonts).
 
 ## Licence
 

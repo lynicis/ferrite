@@ -43,6 +43,10 @@ codium --install-extension lynicis.ferrite-theme
 Then run **Preferences: Color Theme** and pick **Ferrite** or
 **Ferrite Light**.
 
+While enabled, the extension prefers `OpenMono Nerd`, then `Hack Nerd Font Mono`
+if installed, even when another color theme is selected. An explicit
+`editor.fontFamily` overrides this default.
+
 ## Design rules
 
 - The canvas is pure black in the dark variant; panels sit one step above it.
