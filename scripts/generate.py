@@ -492,7 +492,7 @@ def nvim() -> None:
         "vim.o.termguicolors = true",
         f"vim.g.colors_name = '{SLUG}'",
         "",
-        f"local c = {{",
+        "local c = {",
         f"  canvas = '{C['canvas']}',",
         f"  surface = '{C['surface']}',",
         f"  surface_alt = '{C['surface_alt']}',",

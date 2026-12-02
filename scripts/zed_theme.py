@@ -339,8 +339,10 @@ def write_extension(
         f'version = "{version}"',
         "schema_version = 1",
         f'authors = ["{AUTHOR}"]',
-        'description = "A neutral grey-on-black theme with color reserved for '
-        'meaning. Dark and light variants."',
+        (
+            'description = "A neutral grey-on-black theme with color reserved for '
+            'meaning. Dark and light variants."'
+        ),
         f'repository = "{REPO_URL}"',
     ]
     (ext / "extension.toml").write_text("\n".join(manifest) + "\n")
