@@ -178,7 +178,7 @@ install_fzf() {
   opts="$(grep -v '^#' "$DIST/fzf/$THEME.sh" | paste -sd' ')"
   {
     echo "# $TITLE fzf colors (generated)"
-    printf 'export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS %s"\n' "$opts"
+    printf "export FZF_DEFAULT_OPTS='$FZF_DEFAULT_OPTS %s'\n" "$opts"
   } > "$dir/fzf.sh"
   say "installed $dir/fzf.sh"
   local rc="${ZDOTDIR:-$HOME}/.zshrc"

@@ -7,7 +7,7 @@ the workbench map can grow without making the rest of the generator unreadable.
 
 The theme is emitted twice: a dark variant from palette.json and a light variant
 derived by the same rules the terminal themes use.
-"""
+"""  # noqa: EXE001
 
 from __future__ import annotations
 
@@ -25,7 +25,9 @@ def _theme_name(name: str) -> str:
     return f"{name[0].upper()}{name[1:]}"
 
 
-def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: bool) -> dict:
+def build(
+    colors: dict[str, str], ansi: dict[str, str], name: str, *, light: bool
+) -> dict:
     """A complete VS Code theme document for one variant.
 
     `name` is the display label as user sees it in the color-theme picker; the
@@ -44,7 +46,6 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         "errorForeground": c["error"],
         "focusBorder": c["border"],
         "contrastBorder": c["border_muted"],
-
         "editor.background": c["canvas"],
         "editor.foreground": c["text"],
         "editorLineNumber.foreground": c["text_faint"],
@@ -98,12 +99,10 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         "editorBracketHighlight.foreground4": c["queued"],
         "editorBracketHighlight.foreground5": c["asap"],
         "editorBracketHighlight.foreground6": c["accent"],
-
         "diffEditor.insertedTextBackground": c["success"] + "22",
         "diffEditor.removedTextBackground": c["error"] + "22",
         "diffEditor.insertedLineBackground": c["success"] + "18",
         "diffEditor.removedLineBackground": c["error"] + "18",
-
         "activityBar.background": c["canvas"],
         "activityBar.foreground": c["text"],
         "activityBar.inactiveForeground": c["text_dim"],
@@ -111,7 +110,6 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         "activityBarBadge.background": c["accent"],
         "activityBarBadge.foreground": c["canvas"],
         "activityBar.activeBorder": c["accent"],
-
         "sideBar.background": c["canvas"],
         "sideBar.foreground": c["text_muted"],
         "sideBar.border": c["border_muted"],
@@ -119,7 +117,6 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         "sideBarSectionHeader.background": c["canvas"],
         "sideBarSectionHeader.foreground": c["text_muted"],
         "sideBarSectionHeader.border": c["border_muted"],
-
         "list.activeSelectionBackground": c["overlay"],
         "list.activeSelectionForeground": c["text"],
         "list.inactiveSelectionBackground": c["surface_alt"],
@@ -129,7 +126,6 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         "list.errorForeground": c["error"],
         "list.warningForeground": c["warning"],
         "list.deemphasizedForeground": c["text_dim"],
-
         "statusBar.background": c["surface"],
         "statusBar.foreground": c["text_muted"],
         "statusBar.border": c["border_muted"],
@@ -139,13 +135,11 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         "statusBarItem.hoverBackground": c["overlay"],
         "statusBarItem.remoteBackground": c["accent"],
         "statusBarItem.remoteForeground": c["canvas"],
-
         "titleBar.activeBackground": c["canvas"],
         "titleBar.activeForeground": c["text"],
         "titleBar.inactiveBackground": c["canvas"],
         "titleBar.inactiveForeground": c["text_dim"],
         "titleBar.border": c["border_muted"],
-
         "tab.activeBackground": c["canvas"],
         "tab.activeForeground": c["text"],
         "tab.activeBorder": c["accent"],
@@ -159,13 +153,11 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         "editorGroupHeader.border": c["border_muted"],
         "editorGroup.border": c["border_muted"],
         "editorGroup.dropBackground": c["overlay"],
-
         "panel.background": c["canvas"],
         "panel.border": c["border_muted"],
         "panelTitle.activeForeground": c["text"],
         "panelTitle.inactiveForeground": c["text_dim"],
         "panelTitle.activeBorder": c["accent"],
-
         "terminal.background": c["canvas"],
         "terminal.foreground": c["text"],
         "terminal.ansiBlack": a["black"],
@@ -186,7 +178,6 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         "terminal.ansiBrightWhite": a["bright_white"],
         "terminalCursor.foreground": c["accent"],
         "terminal.selectionBackground": c["overlay"],
-
         "button.background": c["accent"],
         "button.foreground": c["canvas"],
         "button.hoverBackground": c["accent"],
@@ -195,7 +186,6 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         "badge.background": c["overlay"],
         "badge.foreground": c["text"],
         "progressBar.background": c["accent"],
-
         "input.background": c["surface"],
         "input.foreground": c["text"],
         "input.border": c["border"],
@@ -206,24 +196,20 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         "dropdown.background": c["surface"],
         "dropdown.border": c["border"],
         "dropdown.foreground": c["text"],
-
         "quickInput.background": c["surface"],
         "quickInput.foreground": c["text"],
         "quickInputList.focusBackground": c["overlay"],
         "pickerGroup.foreground": c["text_dim"],
         "pickerGroup.border": c["border"],
-
         "menu.background": c["surface"],
         "menu.foreground": c["text"],
         "menu.border": c["border"],
         "menu.selectionBackground": c["overlay"],
         "menu.separatorBackground": c["border_muted"],
-
         "scrollbar.shadow": c["canvas"],
         "scrollbarSlider.background": c["border_muted"],
         "scrollbarSlider.hoverBackground": c["border"],
         "scrollbarSlider.activeBackground": c["text_dim"],
-
         "gitDecoration.addedResourceForeground": c["success"],
         "gitDecoration.modifiedResourceForeground": c["queued"],
         "gitDecoration.deletedResourceForeground": c["error"],
@@ -231,14 +217,12 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         "gitDecoration.untrackedResourceForeground": c["text_muted"],
         "gitDecoration.ignoredResourceForeground": c["text_faint"],
         "gitDecoration.conflictingResourceForeground": c["error"],
-
         "notifications.background": c["surface"],
         "notifications.border": c["border"],
         "notificationCenterHeader.background": c["surface_alt"],
         "notificationsErrorIcon.foreground": c["error"],
         "notificationsWarningIcon.foreground": c["warning"],
         "notificationsInfoIcon.foreground": c["info"],
-
         "minimap.background": c["canvas"],
         "breadcrumb.foreground": c["text_dim"],
         "breadcrumb.focusForeground": c["text"],
@@ -252,7 +236,6 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         "symbolIcon.keywordForeground": c["accent"],
         "symbolIcon.stringForeground": c["ai"],
         "symbolIcon.namespaceForeground": c["info"],
-
         "welcomePage.background": c["canvas"],
         "walkThrough.embeddedEditorBackground": c["canvas"],
         "debugToolBar.background": c["surface"],
@@ -278,8 +261,13 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         token(["constant", "constant.character", "constant.other.symbol"], c["queued"]),
         token(["keyword", "keyword.control", "storage", "storage.type"], c["accent"]),
         token(["keyword.operator"], c["system"]),
-        token(["entity.name.function", "support.function", "meta.function-call"], c["ai"]),
-        token(["entity.name.type", "entity.name.class", "support.type", "support.class"], c["header_icon"]),
+        token(
+            ["entity.name.function", "support.function", "meta.function-call"], c["ai"]
+        ),
+        token(
+            ["entity.name.type", "entity.name.class", "support.type", "support.class"],
+            c["header_icon"],
+        ),
         token(["variable", "variable.other", "variable.parameter"], c["text"]),
         token(["variable.language", "variable.language.this"], c["system"]),
         token(["entity.name.tag", "punctuation.definition.tag"], c["accent"]),
@@ -289,7 +277,9 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         token(["markup.heading", "entity.name.section"], c["accent"], "bold"),
         token(["markup.bold"], c["text"], "bold"),
         token(["markup.italic"], c["text"], "italic"),
-        token(["markup.underline.link", "string.other.link"], c["file_link"], "underline"),
+        token(
+            ["markup.underline.link", "string.other.link"], c["file_link"], "underline"
+        ),
         token(["markup.inline.raw", "markup.fenced_code.block"], c["ai"]),
         token(["markup.inserted"], c["success"]),
         token(["markup.deleted"], c["error"]),
@@ -298,7 +288,14 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         token(["support.constant", "support.variable"], c["queued"]),
         token(["namespace", "entity.name.namespace"], c["info"]),
         token(["meta.object-literal.key", "support.type.property-name"], c["text"]),
-        token(["punctuation.definition.decorator", "meta.decorator", "entity.name.function.decorator"], c["queued"]),
+        token(
+            [
+                "punctuation.definition.decorator",
+                "meta.decorator",
+                "entity.name.function.decorator",
+            ],
+            c["queued"],
+        ),
     ]
 
     return {
@@ -340,8 +337,12 @@ def write_extension(
     if version is None:
         version = (ROOT / "VERSION").read_text().strip()
 
-    (ext / "themes" / f"{slug}-color-theme.json").write_text(json.dumps(dark, indent=2) + "\n")
-    (ext / "themes" / f"{slug}-light-color-theme.json").write_text(json.dumps(light, indent=2) + "\n")
+    (ext / "themes" / f"{slug}-color-theme.json").write_text(
+        json.dumps(dark, indent=2) + "\n"
+    )
+    (ext / "themes" / f"{slug}-light-color-theme.json").write_text(
+        json.dumps(light, indent=2) + "\n"
+    )
 
     manifest = {
         "name": f"{slug}-theme",
@@ -389,7 +390,7 @@ def write_extension(
                     "uiTheme": "vs",
                     "path": f"./themes/{slug}-light-color-theme.json",
                 },
-            ]
+            ],
         },
     }
     (ext / "package.json").write_text(json.dumps(manifest, indent=2) + "\n")

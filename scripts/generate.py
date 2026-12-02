@@ -7,14 +7,14 @@ dist/ is rewritten. Nothing in dist/ should be edited by hand.
 
 from __future__ import annotations
 
-import json
 import colorsys
+import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import vscode_theme  # noqa: E402  (local module, path set above)
-import zed_theme  # noqa: E402  (local module, path set above)
+import vscode_theme
+import zed_theme
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
@@ -149,9 +149,22 @@ def ghostty(colors=None, ansi=None, suffix="") -> None:
         "",
     ]
     order = [
-        "black", "red", "green", "yellow", "blue", "magenta", "cyan", "white",
-        "bright_black", "bright_red", "bright_green", "bright_yellow",
-        "bright_blue", "bright_magenta", "bright_cyan", "bright_white",
+        "black",
+        "red",
+        "green",
+        "yellow",
+        "blue",
+        "magenta",
+        "cyan",
+        "white",
+        "bright_black",
+        "bright_red",
+        "bright_green",
+        "bright_yellow",
+        "bright_blue",
+        "bright_magenta",
+        "bright_cyan",
+        "bright_white",
     ]
     for index, key in enumerate(order):
         lines.append(f"palette = {index}=#{strip_hex(A_[key])}")
@@ -286,11 +299,22 @@ def omp(colors=None, ansi=None, suffix="") -> None:
             "chrome": "surface",
             "widget": "surfaceAlt",
             "ansi": [
-                A["black"], A["red"], A["green"], A["yellow"],
-                A["blue"], A["magenta"], A["cyan"], A["white"],
-                A["bright_black"], A["bright_red"], A["bright_green"],
-                A["bright_yellow"], A["bright_blue"], A["bright_magenta"],
-                A["bright_cyan"], A["bright_white"],
+                A["black"],
+                A["red"],
+                A["green"],
+                A["yellow"],
+                A["blue"],
+                A["magenta"],
+                A["cyan"],
+                A["white"],
+                A["bright_black"],
+                A["bright_red"],
+                A["bright_green"],
+                A["bright_yellow"],
+                A["bright_blue"],
+                A["bright_magenta"],
+                A["bright_cyan"],
+                A["bright_white"],
             ],
         },
     }
@@ -344,7 +368,12 @@ def jcode() -> None:
         "border": C["border"],
         "selection_bg": C["overlay"],
     }
-    lines = [f"# {NAME} for jcode.", "# Generated from palette.json - do not edit by hand.", "", "[display.colors]"]
+    lines = [
+        f"# {NAME} for jcode.",
+        "# Generated from palette.json - do not edit by hand.",
+        "",
+        "[display.colors]",
+    ]
     for key, value in roles.items():
         lines.append(f'{key} = "{value}"')
     write(f"jcode/{SLUG}.toml", "\n".join(lines) + "\n")
@@ -378,19 +407,19 @@ $git_state\\
 $character\"\"\"
 
 [palettes.{SLUG}]
-user = "{s('text_muted')}"
-directory = "{s('text_muted')}"
-branch = "{s('branch_muted')}"
-staged = "{s('success')}"
-modified = "{s('queued')}"
-untracked = "{s('text_muted')}"
-clean = "{s('success')}"
-behind = "{s('text_dim')}"
-error = "{s('error')}"
-python = "{s('branch_muted')}"
-state = "{s('text_dim')}"
-label = "{s('text_dim')}"
-prompt = "{s('system')}"
+user = "{s("text_muted")}"
+directory = "{s("text_muted")}"
+branch = "{s("branch_muted")}"
+staged = "{s("success")}"
+modified = "{s("queued")}"
+untracked = "{s("text_muted")}"
+clean = "{s("success")}"
+behind = "{s("text_dim")}"
+error = "{s("error")}"
+python = "{s("branch_muted")}"
+state = "{s("text_dim")}"
+label = "{s("text_dim")}"
+prompt = "{s("system")}"
 
 [username]
 show_always = true
@@ -438,11 +467,11 @@ disabled = false
     write("starship/starship.toml", content)
 
 
-
-
 # ---------------------------------------------------------------- nvim
 def nvim() -> None:
-    def hl(group: str, fg: str | None = None, bg: str | None = None, extra: str = "") -> str:
+    def hl(
+        group: str, fg: str | None = None, bg: str | None = None, extra: str = ""
+    ) -> str:
         parts = []
         if fg:
             parts.append(f"guifg={fg}")
@@ -483,7 +512,7 @@ def nvim() -> None:
         f"  success = '{C['success']}',",
         f"  warning = '{C['warning']}',",
         f"  error = '{C['error']}',",
-        f"}}",
+        "}",
         "",
         "local groups = {",
         "  Normal = { fg = c.text, bg = c.canvas },",
@@ -589,38 +618,38 @@ def btop() -> None:
 color_theme = "{SLUG}"
 
 [theme]
-theme[main_bg] = "{C['canvas']}"
-theme[main_fg] = "{C['text']}"
-theme[title] = "{C['accent']}"
-theme[hi_fg] = "{C['asap']}"
-theme[selected_bg] = "{C['overlay']}"
-theme[selected_fg] = "{C['text']}"
-theme[inactive_fg] = "{C['text_dim']}"
-theme[proc_misc] = "{C['user']}"
-theme[cpu_box] = "{C['border']}"
-theme[mem_box] = "{C['border']}"
-theme[net_box] = "{C['border']}"
-theme[proc_box] = "{C['border']}"
-theme[div_line] = "{C['border_muted']}"
-theme[temp_start] = "{C['ai']}"
-theme[temp_mid] = "{C['queued']}"
-theme[temp_end] = "{C['error']}"
-theme[cpu_start] = "{C['ai']}"
-theme[cpu_mid] = "{C['queued']}"
-theme[cpu_end] = "{C['error']}"
-theme[free_start] = "{C['queued']}"
-theme[free_mid] = "{C['asap']}"
-theme[free_end] = "{C['user']}"
-theme[cached_start] = "{C['info']}"
-theme[cached_end] = "{C['accent']}"
-theme[available_start] = "{C['warning']}"
-theme[available_end] = "{C['success']}"
-theme[used_start] = "{C['accent']}"
-theme[used_end] = "{C['system']}"
-theme[download_start] = "{C['user']}"
-theme[download_end] = "{C['accent']}"
-theme[upload_start] = "{C['success']}"
-theme[upload_end] = "{C['queued']}"
+theme[main_bg] = "{C["canvas"]}"
+theme[main_fg] = "{C["text"]}"
+theme[title] = "{C["accent"]}"
+theme[hi_fg] = "{C["asap"]}"
+theme[selected_bg] = "{C["overlay"]}"
+theme[selected_fg] = "{C["text"]}"
+theme[inactive_fg] = "{C["text_dim"]}"
+theme[proc_misc] = "{C["user"]}"
+theme[cpu_box] = "{C["border"]}"
+theme[mem_box] = "{C["border"]}"
+theme[net_box] = "{C["border"]}"
+theme[proc_box] = "{C["border"]}"
+theme[div_line] = "{C["border_muted"]}"
+theme[temp_start] = "{C["ai"]}"
+theme[temp_mid] = "{C["queued"]}"
+theme[temp_end] = "{C["error"]}"
+theme[cpu_start] = "{C["ai"]}"
+theme[cpu_mid] = "{C["queued"]}"
+theme[cpu_end] = "{C["error"]}"
+theme[free_start] = "{C["queued"]}"
+theme[free_mid] = "{C["asap"]}"
+theme[free_end] = "{C["user"]}"
+theme[cached_start] = "{C["info"]}"
+theme[cached_end] = "{C["accent"]}"
+theme[available_start] = "{C["warning"]}"
+theme[available_end] = "{C["success"]}"
+theme[used_start] = "{C["accent"]}"
+theme[used_end] = "{C["system"]}"
+theme[download_start] = "{C["user"]}"
+theme[download_end] = "{C["accent"]}"
+theme[upload_start] = "{C["success"]}"
+theme[upload_end] = "{C["queued"]}"
 """
     write(f"btop/{SLUG}.theme", content)
 
@@ -656,7 +685,11 @@ def gitui() -> None:
         ("branch_fg", "asap"),
         ("block_title_focused", "accent"),
     ]
-    lines = [f"// {NAME} for gitui.", "// Generated from palette.json - do not edit by hand.", "("]
+    lines = [
+        f"// {NAME} for gitui.",
+        "// Generated from palette.json - do not edit by hand.",
+        "(",
+    ]
     for key, color in entries:
         lines.append(f"  {key}: Some({rgb(color)}),")
     lines.append(")")

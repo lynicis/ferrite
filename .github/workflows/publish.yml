@@ -21,7 +21,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
 
       - name: Build the VSIX
         run: |
@@ -29,12 +29,7 @@ jobs:
           echo "VSIX=dist/vscode/ferrite-theme/ferrite-theme-$(cat VERSION).vsix" >> "$GITHUB_ENV"
 
       - name: Publish to the VS Code Marketplace
-        run: |
-          if [[ -n "$VSCE_PAT" ]]; then
-            npx --yes @vscode/vsce publish --packagePath "$VSIX" --pat "$VSCE_PAT" --skip-duplicate
-          fi
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: npx --yes @vscode/vsce publish --packagePath "$VSIX" --oidc --skip-duplicate
 
       - name: Publish to Open VSX with a trusted publisher
         run: npx --yes ovsx publish "$VSIX" --skip-duplicate --trusted-publishing

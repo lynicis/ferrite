@@ -9,7 +9,7 @@ of inventing opaque approximations.
 
 Split out from generate.py for the same reason as vscode_theme.py: the workbench
 map is a long contract, and keeping it separate keeps the generator readable.
-"""
+"""  # noqa: EXE001
 
 from __future__ import annotations
 
@@ -42,7 +42,9 @@ def _family_palette(colors: dict[str, str]) -> dict[str, str]:
     return c
 
 
-def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: bool) -> dict:
+def build(
+    colors: dict[str, str], ansi: dict[str, str], name: str, *, light: bool
+) -> dict:
     """One theme variant (a member of the family)."""
     c = _family_palette(colors)
     a = ansi
@@ -50,7 +52,6 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
 
     style = {
         "background.appearance": "opaque",
-
         # Chrome sits on the canvas; raised widgets get a surface step, exactly
         # as the VS Code and nvim targets do. There is no filled status bar:
         # jcode paints status text directly on the terminal background.
@@ -65,7 +66,6 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         "tab_bar.background": c["canvas"],
         "tab.active_background": c["canvas"],
         "tab.inactive_background": c["surface"],
-
         "border": c["border"],
         "border.variant": c["border_muted"],
         "border.disabled": c["border_muted"],
@@ -75,7 +75,6 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         "panel.focused_border": c["accent"],
         "pane.focused_border": c["border"],
         "pane_group.border": c["border_muted"],
-
         "element.background": c["surface"],
         "element.hover": c["surface_alt"],
         "element.active": c["overlay"],
@@ -87,7 +86,6 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         "ghost_element.selected": c["overlay"],
         "ghost_element.disabled": transparent,
         "drop_target.background": _alpha(c["accent"], "33"),
-
         "text": c["text"],
         "text.muted": c["text_muted"],
         "text.placeholder": c["text_dim"],
@@ -98,16 +96,13 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         "icon.disabled": c["text_faint"],
         "icon.placeholder": c["text_dim"],
         "icon.accent": c["accent"],
-
         "search.match_background": _alpha(c["queued"], "66"),
         "search.active_match_background": _alpha(c["accent"], "66"),
-
         "scrollbar.thumb.background": _alpha(c["border"], "b3"),
         "scrollbar.thumb.hover_background": c["border"],
         "scrollbar.thumb.border": c["canvas"],
         "scrollbar.track.background": transparent,
         "scrollbar.track.border": c["canvas"],
-
         "editor.foreground": c["text"],
         "editor.background": c["canvas"],
         "editor.gutter.background": c["canvas"],
@@ -125,7 +120,6 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         "editor.document_highlight.read_background": _alpha(c["overlay"], "80"),
         "editor.document_highlight.write_background": c["overlay"],
         "editor.document_highlight.bracket_background": c["overlay"],
-
         "terminal.background": c["canvas"],
         "terminal.foreground": c["text"],
         "terminal.bright_foreground": c["text"],
@@ -147,9 +141,7 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         "terminal.ansi.bright_magenta": a["bright_magenta"],
         "terminal.ansi.bright_cyan": a["bright_cyan"],
         "terminal.ansi.bright_white": a["bright_white"],
-
         "link_text.hover": c["file_link"],
-
         # Git and diagnostics: color is reserved for state, everything else is
         # the neutral ramp. Backgrounds are the same hue at 10%, borders at 20%.
         "version_control.added": c["success"],
@@ -159,7 +151,6 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         "version_control.word_deleted": _alpha(c["error"], "66"),
         "version_control.conflict_marker.ours": _alpha(c["success"], "1a"),
         "version_control.conflict_marker.theirs": _alpha(c["info"], "1a"),
-
         "conflict": c["queued"],
         "conflict.background": _alpha(c["queued"], "1a"),
         "conflict.border": _alpha(c["queued"], "33"),
@@ -202,30 +193,52 @@ def build(colors: dict[str, str], ansi: dict[str, str], name: str, *, light: boo
         "warning": c["warning"],
         "warning.background": _alpha(c["warning"], "1a"),
         "warning.border": _alpha(c["warning"], "33"),
-
         # Zed shows one cursor per collaborator. Ferrite keeps the selection
         # neutral and gives each player an accent cursor.
         "players": [
-            {"cursor": c["accent"], "background": c["accent"], "selection": c["overlay"]},
+            {
+                "cursor": c["accent"],
+                "background": c["accent"],
+                "selection": c["overlay"],
+            },
             {"cursor": c["user"], "background": c["user"], "selection": c["overlay"]},
             {"cursor": c["ai"], "background": c["ai"], "selection": c["overlay"]},
-            {"cursor": c["system"], "background": c["system"], "selection": c["overlay"]},
+            {
+                "cursor": c["system"],
+                "background": c["system"],
+                "selection": c["overlay"],
+            },
             {"cursor": c["info"], "background": c["info"], "selection": c["overlay"]},
             {"cursor": c["asap"], "background": c["asap"], "selection": c["overlay"]},
-            {"cursor": c["queued"], "background": c["queued"], "selection": c["overlay"]},
-            {"cursor": c["success"], "background": c["success"], "selection": c["overlay"]},
+            {
+                "cursor": c["queued"],
+                "background": c["queued"],
+                "selection": c["overlay"],
+            },
+            {
+                "cursor": c["success"],
+                "background": c["success"],
+                "selection": c["overlay"],
+            },
         ],
-
         "accents": [
-            c["user"], c["ai"], c["accent"], c["system"],
-            c["info"], c["asap"], c["queued"], c["success"],
+            c["user"],
+            c["ai"],
+            c["accent"],
+            c["system"],
+            c["info"],
+            c["asap"],
+            c["queued"],
+            c["success"],
         ],
     }
 
     # Syntax follows the same roles as the nvim and VS Code targets: purple
     # keywords, green functions and strings, cyan types and numbers, pink
     # operators, warm constants, and neutral punctuation.
-    def s(color_key: str, font_style: str | None = None, font_weight: int | None = None) -> dict:
+    def s(
+        color_key: str, font_style: str | None = None, font_weight: int | None = None
+    ) -> dict:
         entry = {"color": c[color_key]}
         if font_style is not None:
             entry["font_style"] = font_style
