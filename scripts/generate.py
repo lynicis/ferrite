@@ -720,6 +720,26 @@ def zed() -> None:
     print(f"  wrote dist/zed/{SLUG}-theme/")
 
 
+def cmux() -> None:
+    """Generate cmux app-chrome colors; terminal colors come from Ghostty."""
+    light, _ = light_palette()
+    settings = {
+        "schemaVersion": 1,
+        "app": {"appearance": "system"},
+        "paneBorderColor": C["border"],
+        "activePaneBorderColor": C["accent"],
+        "sidebarAppearance": {
+            "lightModeTintColor": light["canvas"],
+            "darkModeTintColor": C["canvas"],
+            "tintOpacity": 0.35,
+            "matchTerminalBackground": False,
+        },
+        "workspaceColors": {"selectionColor": C["overlay"]},
+        "notifications": {"paneFlashColor": C["system"]},
+    }
+    write("cmux/cmux.json", json.dumps(settings, indent=2) + "\n")
+
+
 def main() -> None:
     print(f"Generating {NAME} themes from palette.json")
     ghostty()
@@ -727,6 +747,7 @@ def main() -> None:
     light_colors, light_ansi = light_palette()
     ghostty(light_colors, light_ansi, suffix="-light")
     omp(light_colors, light_ansi, suffix="-light")
+    cmux()
     jcode()
     starship()
     nvim()

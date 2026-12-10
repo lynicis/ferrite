@@ -38,6 +38,7 @@ otherwise it writes the file for whenever you install that tool.
 | Tool | Path | Activation |
 | --- | --- | --- |
 | Ghostty | `~/.config/ghostty/themes/ferrite` (+ `ferrite-light`) | `theme = ferrite` in the config Ghostty reads |
+| cmux | `dist/cmux/cmux.json` (app chrome) + the Ghostty Ferrite theme (terminal) | Merge its settings into `~/.config/cmux/cmux.json`; select Ferrite with `cmux themes` |
 | oh-my-pi | `~/.omp/agent/themes/ferrite{,-light}.json` + `dist/omp/statusline.json` | applied through `omp config set` |
 | jcode | `[display.colors]` in `~/.jcode/config.toml` | live, or next launch |
 | Starship | `~/.config/starship.toml` | next prompt |
@@ -49,6 +50,12 @@ otherwise it writes the file for whenever you install that tool.
 | VS Code / VSCodium | `~/.vscode-oss/extensions/ferrite-theme-<version>` | `workbench.colorTheme` set to `Ferrite` |
 | Zed | `~/.config/zed/themes/ferrite.json` | `"theme": "Ferrite"` in `~/.config/zed/settings.json` |
 
+
+cmux uses Ghostty theme files for terminal colors, so install Ferrite for
+Ghostty and select it in cmux with `cmux themes`. The generated
+`dist/cmux/cmux.json` supplies matching app-chrome colors. Merge its keys into
+`~/.config/cmux/cmux.json`; do not replace an existing config file with this
+partial overlay. cmux reloads the JSON settings on save.
 The editor targets only touch extension directories that already exist, so a
 machine with neither VS Code nor VSCodium gets no editor files. Use the
 extension route above instead.

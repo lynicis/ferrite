@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "app": {
+    "appearance": "system"
+  },
+  "paneBorderColor": "#464646",
+  "activePaneBorderColor": "#ba8bff",
+  "sidebarAppearance": {
+    "lightModeTintColor": "#f7f7f7",
+    "darkModeTintColor": "#000000",
+    "tintOpacity": 0.35,
+    "matchTerminalBackground": false
+  },
+  "workspaceColors": {
+    "selectionColor": "#2e2e2e"
+  },
+  "notifications": {
+    "paneFlashColor": "#ff87c8"
+  }
+}

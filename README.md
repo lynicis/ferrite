@@ -61,9 +61,9 @@ Needs `python3` and `bash`; `make` uses only the Python standard library. Every
 config file the installer edits is copied first to
 `<file>.ferrite-backup-<timestamp>`, and re-running is safe.
 
-Targets: Ghostty, oh-my-pi, jcode, Starship, Neovim, fzf, btop, gitui, jj,
-VS Code / VSCodium, Zed. Exact paths, activation per tool, verification commands
-and the three traps worth knowing are in [docs/install.md](docs/install.md).
+Targets: Ghostty, cmux, oh-my-pi, jcode, Starship, Neovim, fzf, btop, gitui,
+jj, VS Code / VSCodium, Zed. Exact paths, activation per tool, verification
+commands and the three traps worth knowing are in [docs/install.md](docs/install.md).
 
 ## The palette
 
@@ -86,7 +86,7 @@ the prompt stops matching the terminal, the editor, or the pickers. Ferrite keep
 a single source of truth and generates every artifact from it:
 
 ```
-palette.json -> scripts/generate.py -> dist/{ghostty,omp,jcode,starship,nvim,fzf,btop,gitui,jj,vscode,zed}
+palette.json -> scripts/generate.py -> dist/{ghostty,cmux,omp,jcode,starship,nvim,fzf,btop,gitui,jj,vscode,zed}
 ```
 
 Change one hex value, run `make`, and the whole toolchain moves together. Renaming
